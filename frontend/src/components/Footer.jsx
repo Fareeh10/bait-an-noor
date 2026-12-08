@@ -67,8 +67,16 @@ function Footer(){
           <div>
             <h4 className="font-heading font-semibold mb-4">Programs</h4>
             <ul className="space-y-2 text-sm">
-              <li className="opacity-90">Bait An Noor Litarabiya</li>
-              <li className="opacity-90">Bait An Noor Litahdib</li>
+              <li className="opacity-90">
+                <Link to="/litarbiyah" className="hover:opacity-100 transition-opacity">
+                  Bait An Noor Litarabiya
+                </Link>
+              </li>
+              <li className="opacity-90">
+                <Link to="/litahdib" className="hover:opacity-100 transition-opacity">
+                  Bait An Noor Litahdib
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -80,7 +88,7 @@ function Footer(){
 
         <div className="border-t border-primary-foreground/20 mt-8 pt-8 text-center text-sm opacity-90">
           <p>
-            © {new Date().getFullYear()} Bait An Noor Litarabiya. All rights
+            © {new Date().getFullYear()} Bait An Noor Academy. All rights
             reserved.
           </p>
         </div>

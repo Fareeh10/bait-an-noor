@@ -4,6 +4,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+import { Link } from "react-router-dom";
+
 const programs = [
   {
     title: "Bait an Noor Litarabiya",
@@ -19,6 +21,8 @@ const programs = [
       button: "bg-[#D4A037] hover:bg-[#BF8B28]",
       border: "border-[#D4A037]",
     },
+
+    link: "/litarbiyah",
   },
   {
     title: "Bait an Noor Litahdib",
@@ -34,6 +38,8 @@ const programs = [
       button: "bg-[#8061B9] hover:bg-[#6C4DA1]",
       border: "border-[#8061B9]",
     },
+
+    link: "/litahdib",
   },
 ];
 
@@ -94,16 +100,13 @@ export default function Programs() {
                 </p>
 
                 {/* Button */}
-                <button
+                <Link
+                  to={program.link}
                   className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 font-semibold text-white transition ${program.colors.button}`}
                 >
                   Explore Program
-
-                  <ArrowRight
-                    size={18}
-                    className="transition group-hover:translate-x-1"
-                  />
-                </button>
+                  <ArrowRight size={18} />
+                </Link>
 
               </div>
             );
