@@ -50,7 +50,7 @@ export default function Programs() {
 
         {/* Section Heading */}
         <h2 className="text-center text-3xl font-bold text-gray-900">
-          Programs at Bait an Noor
+          Explore Our Programs
         </h2>
 
         <p className="mx-auto mt-4 max-w-2xl text-center text-lg leading-8 text-gray-500">
