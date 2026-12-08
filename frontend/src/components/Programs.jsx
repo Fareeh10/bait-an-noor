@@ -45,12 +45,12 @@ const programs = [
 
 export default function Programs() {
   return (
-    <section className="py-24">
+    <section className="py-12">
       <div className="mx-auto max-w-7xl px-6">
 
         {/* Section Heading */}
         <h2 className="text-center text-3xl font-bold text-gray-900">
-          Learning Paths at Bait an Noor
+          Programs at Bait an Noor
         </h2>
 
         <p className="mx-auto mt-4 max-w-2xl text-center text-lg leading-8 text-gray-500">
