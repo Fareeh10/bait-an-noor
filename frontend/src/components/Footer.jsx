@@ -67,17 +67,13 @@ function Footer(){
           <div>
             <h4 className="font-heading font-semibold mb-4">Programs</h4>
             <ul className="space-y-2 text-sm">
-              <li className="opacity-90">Tiny Noor (Ages 5-7)</li>
-              <li className="opacity-90">Mini Noor (Ages 8-10)</li>
-              <li className="opacity-90">Teen Noor (Ages 11-15)</li>
+              <li className="opacity-90">Bait An Noor Litarabiya</li>
+              <li className="opacity-90">Bait An Noor Litahdib</li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-heading font-semibold mb-4">Connect With Us</h4>
-            <div className="flex space-x-4 mb-4">
-              hi
-            </div>
             <p className="text-sm opacity-90">info@baitannoor.com</p>
           </div>
         </div>

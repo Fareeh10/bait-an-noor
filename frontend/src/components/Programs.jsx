@@ -17,7 +17,7 @@ const programs = [
       icon: "text-[#D4A037]",
       badge: "bg-[#FFF4DD] text-[#C58B13]",
       button: "bg-[#D4A037] hover:bg-[#BF8B28]",
-      border: "hover:border-[#D4A037]",
+      border: "border-[#D4A037]",
     },
   },
   {
@@ -32,7 +32,7 @@ const programs = [
       icon: "text-[#8061B9]",
       badge: "bg-[#F1EAFE] text-[#7655AE]",
       button: "bg-[#8061B9] hover:bg-[#6C4DA1]",
-      border: "hover:border-[#8061B9]",
+      border: "border-[#8061B9]",
     },
   },
 ];
@@ -61,7 +61,7 @@ export default function Programs() {
             return (
               <div
                 key={program.title}
-                className={`group relative overflow-hidden rounded-3xl border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-2 ${program.colors.border} hover:shadow-xl`}
+                className={`group relative overflow-hidden rounded-3xl border ${program.colors.border} bg-white p-8 transition duration-300 hover:-translate-y-2 hover:shadow-xl`}
               >
 
                 {/* Icon */}
