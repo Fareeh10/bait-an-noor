@@ -21,7 +21,7 @@ function Header(){
                 <img className="w-12.5 h-12.5" src={logo} alt="Logo" />
                 <div>
                     <h1 className="sansation-bold primary-color text-xl leading-5.5">BAIT AN NOOR</h1>
-                    <p className="text-sm secondary-color">LI TARABIYAH</p>
+                    <p className="text-sm secondary-color">ACADEMY</p>
                 </div>
             </div>
 

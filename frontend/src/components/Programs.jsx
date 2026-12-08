@@ -9,35 +9,18 @@ import {
 
 const programs = [
   {
-    title: "Buds",
-    age: "Ages 3–4",
+    title: "Bait an Noor Litarabiya",
+    age: "Kids",
     description: "Introducing Qur'an, Arabic and Islamic character.",
     icon: Sprout,
   },
   {
-    title: "Blooms",
-    age: "Ages 5–7",
+    title: "Bait an Noor Litahdib",
+    age: "Ladies",
     description: "Building love for learning through engaging lessons.",
     icon: Leaf,
   },
-  {
-    title: "Blossoms",
-    age: "Ages 8–10",
-    description: "Strengthening Qur'an, Arabic and Islamic understanding.",
-    icon: Flower2,
-  },
-  {
-    title: "Brilliants",
-    age: "Ages 11–12",
-    description: "Developing confident young Muslims with strong values.",
-    icon: Gem,
-  },
-  {
-    title: "Beacons",
-    age: "Ages 13–15 (Girls)",
-    description: "Preparing future leaders with knowledge and character.",
-    icon: Lightbulb,
-  },
+  
 ];
 
 export default function Programs() {
