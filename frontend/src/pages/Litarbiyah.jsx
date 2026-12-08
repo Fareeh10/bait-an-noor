@@ -7,6 +7,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+import { useEffect } from "react";
+
 const programs = [
   {
     title: "Buds",
@@ -40,8 +42,13 @@ const programs = [
   },
 ];
 
-export default function Programs() {
+export default function Litarbiyah() {
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   return (
+    
     <section className="py-24">
       <br />
       <br />

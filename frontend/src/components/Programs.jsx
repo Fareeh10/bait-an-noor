@@ -104,7 +104,7 @@ export default function Programs() {
                   to={program.link}
                   className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 font-semibold text-white transition ${program.colors.button}`}
                 >
-                  Explore Program
+                  Learn more
                   <ArrowRight size={18} />
                 </Link>
 
