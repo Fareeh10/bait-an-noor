@@ -7,20 +7,21 @@ function Footer(){
     
     {/* CTA Section */}
       <section className="py-20 bg-primary bg-[#db9f2f] text-white">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-heading font-bold mb-6">
-            Join Our Growing Community of Young Learners!
-          </h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto opacity-95">
-            Give your child the gift of Islamic knowledge in a fun, nurturing environment.
-          </p>
-          <Link to="/enroll">
-            <button className="px-6 py-3 bg-white text-black rounded-lg hover:text-[#5f349a] sansation-bold transition-colors duration-300">
-              Enroll Your Child Today
-            </button>
-          </Link>
-        </div>
-      </section>
+  <div className="container mx-auto px-4 text-center">
+    <h2 className="text-4xl font-heading font-bold mb-6">
+      Join Our Growing Community of Learners!
+    </h2>
+    <p className="text-xl mb-8 max-w-2xl mx-auto opacity-95">
+      From young children to adult women, our structured programmes nurture
+      authentic Islamic knowledge and spiritual growth at every stage of life.
+    </p>
+    <Link to="/enroll">
+      <button className="px-6 py-3 bg-white text-black rounded-lg hover:text-[#5f349a] sansation-bold transition-colors duration-300">
+        Enroll Today
+      </button>
+    </Link>
+  </div>
+</section>
 
     <footer className="bg-primary text-primary-foreground">
       <div className="container mx-auto px-4 py-12">

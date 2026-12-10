@@ -4,119 +4,173 @@ import {
   Flower2,
   Gem,
   Lightbulb,
-  ArrowRight,
-  X,
-  Clock,
-  Sparkles,
-  CheckCircle2,
+  BookOpen,
 } from "lucide-react";
-import { useEffect, useState } from "react";
 
 const programs = [
   {
     title: "Buds",
     age: "Ages 3–4",
-    grade: "",
-    description: "Introducing Qur'an, Arabic and Islamic character.",
+    grade: "Pre-KG",
+    description:
+      "First steps in Qur'an, Arabic sounds, and love for Deen through short, interactive sessions.",
     icon: Sprout,
-    focus: "Joyful Discovery, Listening & Spiritual Bonding",
+    focus: "First Steps in Quran, Arabic Sounds & Love for Deen",
     overview:
-      "Our youngest learners take their very first steps into structured learning through warmth, rhythm, and play. Sessions are short, highly interactive, and designed to hold little attention spans without screen fatigue.",
+      "Designed for our youngest beginners, Pre-KG introduces Islamic learning through short, lively, and interactive sessions tailored to young attention spans—building early familiarity with Arabic letters, short Surahs, and foundational Islamic habits.",
     highlights: [
       {
-        heading: "Islamic Foundations",
-        text: "Short daily Duas (waking up, eating, sleeping), basic Islamic greetings, love for Allah and Prophet Muhammad ﷺ through simple stories, and short Surahs through gentle repetition.",
+        heading: "Quran + Noorani",
+        text: "Early recognition of Arabic letters (Huroof) with gentle pronunciation practice, plus memorizing short Surahs through warm repetition.",
       },
       {
-        heading: "Skills",
-        text: "Identifying colors, shapes, and numbers (1–10) through hands-on activities, show-and-tell, and guided play.",
+        heading: "Islamic Studies (Fiqh, Adab, Iman, Seerah & Stories)",
+        text: "Essential daily Duas, Islamic greetings, cleanliness, everyday manners (Adab), foundational concepts of Iman, and engaging moral stories from the Seerah and the lives of the Prophets.",
       },
     ],
-    schedule: "30–40 minutes per session | 3 days a week (approx. 2 hours/week)",
+    schedule:
+      "3 days a week | 30–35 minutes per session (approx. 1 hr 30 mins – 1 hr 45 mins/week)",
   },
   {
     title: "Blooms",
     age: "Ages 5–7",
-    grade: "",
-    description: "Building love for learning through engaging lessons.",
+    grade: "KG",
+    description:
+      "Building early Qur'an reading, foundational Deen, and good manners through engaging lessons.",
     icon: Leaf,
-    focus: "Foundational Literacy, Wonder & Good Habits",
+    focus: "Early Quran Reading, Foundational Deen & Good Manners",
     overview:
-      "Placeholder overview for Blooms — describe how children build consistency and curiosity at this stage.",
+      "At this stage, children build a strong, joyful connection with the Quran and Islamic values through interactive guidance, step-by-step recitation, and engaging stories.",
     highlights: [
       {
-        heading: "Islamic Foundations",
-        text: "Add Blooms Qur'an, Arabic, and Islamic studies details here.",
+        heading: "Quran & Noorani Qaida",
+        text: "Arabic alphabet recognition, proper pronunciation (Makharij), and early Quran reading.",
       },
       {
-        heading: "Skills",
-        text: "Add Blooms core skills and activities here.",
+        heading: "Quran & Thadabbur",
+        text: "Memorization of short Surahs from Juz Amma with simple, age-appropriate reflections.",
+      },
+      {
+        heading: "Islamic Studies (Fiqh, Adab, Iman, Seerah & Stories)",
+        text: "Essential daily Duas, Islamic greetings, cleanliness, everyday manners (Adab), foundational concepts of Iman, and inspiring stories from the Seerah and the Prophets.",
       },
     ],
-    schedule: "45 minutes per session | 3 days a week",
+    schedule: "3 days a week | 45 minutes per session (2 hours 15 mins/week)",
   },
   {
     title: "Blossoms",
     age: "Ages 8–10",
-    grade: "",
-    description: "Strengthening Qur'an, Arabic and Islamic understanding.",
+    grade: "Sub-Juniors",
+    description:
+      "Strengthening Tajweed fluency, Aqeedah, and everyday Islamic practice.",
     icon: Flower2,
-    focus: "Fluency, Understanding & Practising Islam",
+    focus: "Tajweed Fluency, Aqeedah & Everyday Islamic Practice",
     overview:
-      "Placeholder overview for Blossoms — describe how learners deepen their recitation and everyday practice.",
+      "Children transition from early recognition to fluent Quran recitation and applying Islamic teachings in their daily routines.",
     highlights: [
       {
-        heading: "Islamic Foundations",
-        text: "Add Blossoms Qur'an, Arabic, and Islamic studies details here.",
+        heading: "Quran",
+        text: "Recitation paired with understanding the meaning of what is recited.",
       },
       {
-        heading: "Skills",
-        text: "Add Blossoms core skills and activities here.",
+        heading: "Quran + Arabic",
+        text: "Connecting Quranic Tajweed with Arabic reading, writing, and conversation.",
+      },
+      {
+        heading: "Islamic Studies I (Fiqh, Adab & Adhkar)",
+        text: "Step-by-step Wudu and Salah, daily Adhkar, and essential manners (Adab).",
+      },
+      {
+        heading: "Islamic Studies II (Iman, Seerah & Story)",
+        text: "Core beliefs (Iman), inspiring stories of the Prophets, and lessons from the Seerah of Prophet Muhammad ﷺ.",
       },
     ],
-    schedule: "45–60 minutes per session | 3 days a week",
+    schedule: "4 days a week | 50 minutes per session (3 hours 20 mins/week)",
   },
   {
     title: "Brilliants",
-    age: "Ages 11–12",
-    grade: "Grades 6 – 7",
-    description: "Developing confident young Muslims with strong values.",
+    age: "Ages 10–12",
+    grade: "Juniors",
+    description:
+      "Developing confident young Muslims through Tajweed, Thadabbur, and applied Fiqh.",
     icon: Gem,
-    focus: "Identity, Reflection & Moral Courage",
+    focus: "Tajweed & Thadabbur, Applied Fiqh & Confident Islamic Identity",
     overview:
-      "Placeholder overview for Brilliants — describe how pre-teens connect Islamic principles to real life.",
+      "Designed for older learners ready for deeper understanding, Juniors integrates reflective Quran study, practical jurisprudence (Fiqh), and structured Arabic language skills.",
     highlights: [
       {
-        heading: "Islamic Foundations",
-        text: "Add Brilliants Qur'an, Arabic, and Islamic studies details here.",
+        heading: "Quran (Tajweed & Thadabbur)",
+        text: "Accurate recitation with applied Tajweed rules alongside deeper understanding and reflection on Quranic verses.",
       },
       {
-        heading: "Skills",
-        text: "Add Brilliants core skills and activities here.",
+        heading: "Quran + Arabic",
+        text: "Strengthened Arabic grammar, vocabulary, and comprehension rooted in Quranic usage.",
+      },
+      {
+        heading: "Islamic Studies I (Fiqh, Adab & Adhkar)",
+        text: "Practical rulings of purification (Taharah), Salah, fasting, daily supplications, and character building.",
+      },
+      {
+        heading: "Islamic Studies II (Iman, Seerah & Story)",
+        text: "Pillars of Iman, detailed Seerah of Prophet Muhammad ﷺ, and inspiring biographies from Islamic history.",
       },
     ],
-    schedule: "60 minutes per session | 3 days a week",
+    schedule: "4 days a week | 1 hour per session (4 hours/week)",
   },
   {
     title: "Beacons",
-    age: "Ages 13–15 (Girls)",
-    grade: "Grades 8 – 10",
-    description: "Preparing future leaders with knowledge and character.",
+    age: "Ages 12–15 (Girls)",
+    grade: "Seniors • Advanced Level",
+    description:
+      "Preparing young women with advanced Qur'anic reflection, Fiqh, and confident faith.",
     icon: Lightbulb,
-    focus: "Purpose, Sisterhood & Leadership",
+    focus:
+      "Advanced Quranic Reflection, Jurisprudence for Young Women & Confident Faith",
     overview:
-      "Placeholder overview for Beacons — describe how young women grow in conviction, clarity, and leadership.",
+      "Tailored exclusively for adolescent girls in a supportive, mentorship-driven environment, Seniors moves beyond basics into analytical Islamic understanding, advanced Quran recitation, and navigating modern teenage life with strong Islamic values.",
     highlights: [
       {
-        heading: "Islamic Foundations",
-        text: "Add Beacons Qur'an, Arabic, and Islamic studies details here.",
+        heading: "Advanced Quran (Deep Thadabbur)",
+        text: "Mastery of Tajweed rules, fluent recitation, structured memorization, and thematic reflection on Quranic passages relevant to youth.",
       },
       {
-        heading: "Skills",
-        text: "Add Beacons core skills and activities here.",
+        heading: "Quranic & Functional Arabic",
+        text: "Intermediate Arabic grammar, vocabulary analysis, and direct comprehension of Quranic verses and classical texts.",
+      },
+      {
+        heading: "Advanced Fiqh & Adab for Young Women",
+        text: "Detailed rulings on purification (Taharah), Salah, fasting, modesty (Hayaa), personal conduct, and daily Adhkar.",
+      },
+      {
+        heading: "Aqeedah, Seerah & Contemporary Issues",
+        text: "Deepening conviction in the Pillars of Iman, analytical study of the Seerah and female role models (Sahabiyyat), and addressing real-world teen challenges with clarity and confidence.",
       },
     ],
-    schedule: "60 minutes per session | 3 days a week",
+    schedule:
+      "Dedicated Girls-Only Batch | Advanced Level (Flexible weekday/weekend timings)",
+  },
+  {
+    title: "Hifdh Kids",
+    age: "All Youth Ages",
+    grade: "Memorization Track",
+    description:
+      "Precision Qur'an memorization, Tajweed mastery, and structured revision alongside school.",
+    icon: BookOpen,
+    focus:
+      "Precision Quran Memorization, Tajweed Mastery & Consistent Revision",
+    overview:
+      "A specialized track for young learners committed to memorizing the Holy Quran with accuracy, proper articulation (Makharij), and long-term retention—designed to complement their regular school schedules without overwhelm.",
+    highlights: [
+      {
+        heading: "Hifdh + Tajweed",
+        text: "Step-by-step new memorization (Sabaq) guided by strict Tajweed application and teacher correction.",
+      },
+      {
+        heading: "Structured Muraja'ah (Revision)",
+        text: "Dedicated revision sessions covering both recent portions (Sabqi) and previously memorized Surahs/Juz to ensure lasting retention.",
+      },
+    ],
+    schedule: "3 days a week | 1 hour per session (3 hours/week)",
   },
 ];
 
@@ -175,17 +229,16 @@ export default function Litarbiyah() {
         </div>
 
         {/* Programs */}
-        <div className="mt-16">
+        <div className="mt-8">
           <h3 className="text-center text-2xl font-bold text-gray-900">
             Our Learning Journey
           </h3>
 
-          <p className="mt-3 text-center text-gray-500">
-            Five stages of growth, each designed for a different phase of
-            childhood.
-          </p>
+          <p className="mt-5 text-center text-gray-500">
+                We offer dedicated classes for different age groups, guiding children step by step through every stage of childhood.
+            </p>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-10 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
             {programs.map((program) => {
               const Icon = program.icon;
 
