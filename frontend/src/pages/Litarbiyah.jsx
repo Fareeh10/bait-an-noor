@@ -7,6 +7,10 @@ import {
   BookOpen,
 } from "lucide-react";
 
+import { useEffect, useState } from "react";
+
+import { ArrowRight, X, Sparkles, CheckCircle2, Clock } from "lucide-react";
+
 const programs = [
   {
     title: "Buds",
@@ -36,7 +40,7 @@ const programs = [
     age: "Ages 5–7",
     grade: "KG",
     description:
-      "Building early Qur'an reading, foundational Deen, and good manners through engaging lessons.",
+      "Engaging lessons in Qur'an reading, basic Deen, and good manners.",
     icon: Leaf,
     focus: "Early Quran Reading, Foundational Deen & Good Manners",
     overview:
@@ -154,7 +158,7 @@ const programs = [
     age: "All Youth Ages",
     grade: "Memorization Track",
     description:
-      "Precision Qur'an memorization, Tajweed mastery, and structured revision alongside school.",
+      "Qur'an memorization, Tajweed mastery, and structured revision alongside school.",
     icon: BookOpen,
     focus:
       "Precision Quran Memorization, Tajweed Mastery & Consistent Revision",
