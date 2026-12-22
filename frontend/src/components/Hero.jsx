@@ -15,10 +15,11 @@ function Hero(){
                             Interactive Online Islamic Classes in English & Malayalam
                         </p>
                     </div>
-
-                    <button className="px-6 py-3 button text-white rounded-lg hover:bg-[#BF8B28] sansation-bold transition-colors duration-300 w-[200px]">
-                        Learn More
-                    </button>
+                    <a href="#about" className="w-full md:w-auto scroll-smooth">
+                        <button className="px-6 py-3 button text-white rounded-lg hover:bg-[#BF8B28] sansation-bold transition-colors duration-300 w-[200px]">
+                            Learn More
+                        </button>
+                    </a>
                 </div>
 
                 <div className="flex justify-center items-center w-full lg:w-[40%]">

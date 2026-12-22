@@ -34,8 +34,8 @@ function Header(){
                     About Us
                 </NavLink>
 
-                <NavLink to="contact" className="button py-1 px-4 text-white rounded-[5px] hover:bg-[#BF8B28] ease-in">
-                    Register
+                <NavLink to="/login" className="button py-1 px-4 text-white rounded-[5px] hover:bg-[#BF8B28] ease-in">
+                    Log in
                 </NavLink>
             </nav>
 

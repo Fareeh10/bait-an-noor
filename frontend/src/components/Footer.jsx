@@ -15,11 +15,11 @@ function Footer(){
       From young children to adult women, our structured programmes nurture
       authentic Islamic knowledge and spiritual growth at every stage of life.
     </p>
-    <Link to="/enroll">
+    <a href="https://wa.me/917356276386?text=Hello%20Bait%20an%20Noor,%20I%20would%20like%20to%20enquire%20about%20the%20programs" className="inline-block">
       <button className="px-6 py-3 bg-white text-black rounded-lg hover:text-[#5f349a] sansation-bold transition-colors duration-300">
-        Enroll Today
+        Contact us
       </button>
-    </Link>
+    </a>
   </div>
 </section>
 
@@ -52,16 +52,7 @@ function Footer(){
                   About Us
                 </Link>
               </li>
-              <li>
-                <Link to="/programs" className="opacity-90 hover:opacity-100 transition-opacity">
-                  Programs
-                </Link>
-              </li>
-              <li>
-                <Link to="/teachers" className="opacity-90 hover:opacity-100 transition-opacity">
-                  Teachers
-                </Link>
-              </li>
+              
             </ul>
           </div>
 
