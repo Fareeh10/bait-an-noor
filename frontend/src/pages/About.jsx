@@ -56,7 +56,7 @@ export default function About() {
       </section>
 
       {/* Mission and vision */}
-      <section className="bg-[#f8f8fc] py-20">
+      <section className="bg-[#f8f8fc] py-15">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-8 md:grid-cols-2">
             <article className="rounded-3xl bg-white p-8 shadow-sm md:p-10">
@@ -91,7 +91,7 @@ export default function About() {
       </section>
 
       {/* Learning pathways */}
-      <section className="py-20">
+      <section className="py-15">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4A037]">
@@ -144,7 +144,7 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="bg-[#FFF9EC] py-20">
+      <section className="bg-[#FFF9EC] py-15">
         <div className="mx-auto max-w-7xl px-6">
           <div className="max-w-2xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4A037]">
