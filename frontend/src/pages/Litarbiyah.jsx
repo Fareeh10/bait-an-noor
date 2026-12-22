@@ -392,7 +392,7 @@ export default function Litarbiyah() {
                 Close
               </button>
               <a
-                href={`https://wa.me/918891505244?text=Hello%20Bait%20an%20Noor,%20I%20would%20like%20to%20enquire%20about%20the%20program:%20${selectedProgram.title}`}
+                href={`https://wa.me/917356276386?text=Hello%20Bait%20an%20Noor,%20I%20would%20like%20to%20enquire%20about%20the%20program:%20${selectedProgram.title}`}
                 target="_blank"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D4A037] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#BF8B28]"
               >
