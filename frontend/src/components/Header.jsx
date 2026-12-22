@@ -34,22 +34,6 @@ function Header(){
                     About Us
                 </NavLink>
 
-                <NavLink to="contact" className="hover:text-[#39338b] ease-in">
-                    Programs
-                </NavLink>
-
-                <NavLink to="contact" className="hover:text-[#39338b] ease-in">
-                    Teachers
-                </NavLink>
-
-                <NavLink to="contact" className="hover:text-[#39338b] ease-in">
-                    Gallery
-                </NavLink>
-
-                <NavLink to="contact" className="hover:text-[#39338b] ease-in">
-                    Contact
-                </NavLink>
-
                 <NavLink to="contact" className="button py-1 px-4 text-white rounded-[5px] hover:bg-[#BF8B28] ease-in">
                     Register
                 </NavLink>

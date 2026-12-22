@@ -9,7 +9,7 @@ import {
 
 import { useEffect, useState } from "react";
 
-import { ArrowRight, X, Sparkles, CheckCircle2, Clock } from "lucide-react";
+import { X, Sparkles, CheckCircle2, Clock } from "lucide-react";
 
 const programs = [
   {
@@ -275,10 +275,6 @@ export default function Litarbiyah() {
                     className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#D4A037] py-3 font-semibold text-white transition hover:bg-[#BF8B28]"
                   >
                     Explore Program
-                    <ArrowRight
-                      size={18}
-                      className="transition group-hover:translate-x-1"
-                    />
                   </button>
                 </div>
               );
@@ -396,11 +392,11 @@ export default function Litarbiyah() {
                 Close
               </button>
               <a
-                href="/contact"
+                href={`https://wa.me/918891505244?text=Hello%20Bait%20an%20Noor,%20I%20would%20like%20to%20enquire%20about%20the%20program:%20${selectedProgram.title}`}
+                target="_blank"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D4A037] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#BF8B28]"
               >
                 Enquire Now
-                <ArrowRight size={16} />
               </a>
             </div>
           </div>

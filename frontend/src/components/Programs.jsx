@@ -1,6 +1,6 @@
 import {
-  BookOpen,
-  BookHeart,
+  School,
+  Venus,
   ArrowRight,
 } from "lucide-react";
 
@@ -12,7 +12,7 @@ const programs = [
     age: "Kids",
     description:
       "Introducing young minds to the Qur'an, Arabic and Islamic character through engaging learning experiences.",
-    icon: BookOpen,
+    icon: School,
 
     colors: {
       iconBg: "bg-[#FFF4DD]",
@@ -21,25 +21,27 @@ const programs = [
       button: "bg-[#D4A037] hover:bg-[#BF8B28]",
       border: "border-[#D4A037]",
     },
-
+    action : "Learn more",
     link: "/litarbiyah",
+    disabled: false,
   },
   {
     title: "Bait an Noor Litahdib",
     age: "Ladies",
     description:
       "Nurturing faith, deepening Islamic knowledge and building a meaningful connection with Islam.",
-    icon: BookHeart,
+    icon: Venus,
 
     colors: {
       iconBg: "bg-[#F1EAFE]",
       icon: "text-[#8061B9]",
       badge: "bg-[#F1EAFE] text-[#7655AE]",
-      button: "bg-[#8061B9] hover:bg-[#6C4DA1]",
+      button: "bg-[#8061B9] hover:bg-[#8061B9]",// [#6C4DA1]
       border: "border-[#8061B9]",
     },
-
-    link: "/litahdib",
+    action : "Coming soon",
+    link: "",
+    disabled: true,
   },
 ];
 
@@ -67,12 +69,12 @@ export default function Programs() {
             return (
               <div
                 key={program.title}
-                className={`group relative overflow-hidden rounded-3xl border ${program.colors.border} bg-white p-8 transition duration-300 hover:-translate-y-2 hover:shadow-xl`}
+                className={`group relative overflow-hidden rounded-3xl border ${program.colors.border} bg-white p-8 transition duration-300`}
               >
 
                 {/* Icon */}
                 <div
-                  className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full ${program.colors.iconBg} transition duration-300 group-hover:scale-110`}
+                  className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full ${program.colors.iconBg}`}
                 >
                   <Icon
                     size={30}
@@ -102,10 +104,10 @@ export default function Programs() {
                 {/* Button */}
                 <Link
                   to={program.link}
-                  className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 font-semibold text-white transition ${program.colors.button}`}
+                  className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 font-semibold text-white ${program.disabled ? 'cursor-not-allowed' : 'hover:bg-[#BF8B28]'} transition ${program.colors.button}`}
+                  disabled={program.disabled}
                 >
-                  Learn more
-                  <ArrowRight size={18} />
+                  {program.action}
                 </Link>
 
               </div>
