@@ -19,6 +19,8 @@ const programs = [
     description:
       "First steps in Qur'an, Arabic sounds, and love for Deen through short, interactive sessions.",
     icon: Sprout,
+    iconBackground: "bg-[#edf3eb]",
+    iconColor: "text-[#58765e]",
     focus: "First Steps in Quran, Arabic Sounds & Love for Deen",
     overview:
       "Designed for our youngest beginners, Pre-KG introduces Islamic learning through short, lively, and interactive sessions tailored to young attention spans—building early familiarity with Arabic letters, short Surahs, and foundational Islamic habits.",
@@ -42,6 +44,8 @@ const programs = [
     description:
       "Engaging lessons in Qur'an reading, basic Deen, and good manners.",
     icon: Leaf,
+    iconBackground: "bg-[#fff4dd]",
+    iconColor: "text-[#b78019]",
     focus: "Early Quran Reading, Foundational Deen & Good Manners",
     overview:
       "At this stage, children build a strong, joyful connection with the Quran and Islamic values through interactive guidance, step-by-step recitation, and engaging stories.",
@@ -68,6 +72,8 @@ const programs = [
     description:
       "Strengthening Tajweed fluency, Aqeedah, and everyday Islamic practice.",
     icon: Flower2,
+    iconBackground: "bg-[#f8ece8]",
+    iconColor: "text-[#a75f50]",
     focus: "Tajweed Fluency, Aqeedah & Everyday Islamic Practice",
     overview:
       "Children transition from early recognition to fluent Quran recitation and applying Islamic teachings in their daily routines.",
@@ -98,6 +104,8 @@ const programs = [
     description:
       "Developing confident young Muslims through Tajweed, Thadabbur, and applied Fiqh.",
     icon: Gem,
+    iconBackground: "bg-[#e9f2f2]",
+    iconColor: "text-[#3f7880]",
     focus: "Tajweed & Thadabbur, Applied Fiqh & Confident Islamic Identity",
     overview:
       "Designed for older learners ready for deeper understanding, Juniors integrates reflective Quran study, practical jurisprudence (Fiqh), and structured Arabic language skills.",
@@ -128,6 +136,8 @@ const programs = [
     description:
       "Preparing young women with advanced Qur'anic reflection, Fiqh, and confident faith.",
     icon: Lightbulb,
+    iconBackground: "bg-[#edf1f6]",
+    iconColor: "text-[#536f8b]",
     focus:
       "Advanced Quranic Reflection, Jurisprudence for Young Women & Confident Faith",
     overview:
@@ -160,6 +170,8 @@ const programs = [
     description:
       "Qur'an memorization, Tajweed mastery, and structured revision alongside school.",
     icon: BookOpen,
+    iconBackground: "bg-[#eff2e7]",
+    iconColor: "text-[#64743f]",
     focus:
       "Precision Quran Memorization, Tajweed Mastery & Consistent Revision",
     overview:
@@ -251,8 +263,8 @@ export default function Litarbiyah() {
                   key={program.title}
                   className="group relative overflow-hidden rounded-3xl border border-[#D4A037] bg-white p-6 transition duration-300 hover:-translate-y-2 hover:shadow-xl"
                 >
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF4DD] transition group-hover:scale-110">
-                    <Icon size={30} className="text-[#D4A037]" />
+                  <div className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full ${program.iconBackground} transition group-hover:scale-110`}>
+                    <Icon size={30} className={program.iconColor} />
                   </div>
 
                   <h3 className="mt-4 text-center font-bold text-gray-900">

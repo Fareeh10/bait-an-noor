@@ -17,7 +17,7 @@ function Footer(){
     </p>
     <a href="https://wa.me/917356276386?text=Hello%20Bait%20an%20Noor,%20I%20would%20like%20to%20enquire%20about%20the%20programs" className="inline-block">
       <button className="px-6 py-3 bg-white text-black rounded-lg hover:text-[#5f349a] sansation-bold transition-colors duration-300">
-        Contact us
+        Contact Us
       </button>
     </a>
   </div>
@@ -50,6 +50,12 @@ function Footer(){
               <li>
                 <Link to="/about" className="opacity-90 hover:opacity-100 transition-opacity">
                   About Us
+                </Link>
+              </li>
+
+              <li>
+                <Link to="/login" className="opacity-90 hover:opacity-100 transition-opacity">
+                  Log in
                 </Link>
               </li>
               
