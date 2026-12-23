@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { Eye, EyeOff, GraduationCap, BookOpenCheck } from "lucide-react";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { useNavigate } from "react-router-dom";
+import { auth } from "../firebase";
 
 const roles = [
 	{ id: "student", label: "Student", icon: GraduationCap },
@@ -7,19 +10,45 @@ const roles = [
 ];
 
 export default function Login() {
+	const navigate = useNavigate();
 	const [role, setRole] = useState("student");
 	const [showPassword, setShowPassword] = useState(false);
 	const [notice, setNotice] = useState("");
+	const [isSubmitting, setIsSubmitting] = useState(false);
 
-	function handleSubmit(event) {
-		event.preventDefault();
-		setNotice("Sign-in is not connected yet. Please contact the Academy for access.");
+	async function handleSubmit(event) {
+		event.preventDefault(); // Prevent the default form submission behavior
+		setNotice("");
+		setIsSubmitting(true);
+
+		const formData = new FormData(event.currentTarget);
+		const username = String(formData.get("username") ?? "").trim().toLowerCase();
+		const password = String(formData.get("password") ?? "");
+		
+		const email = `${username}${role}@gmail.com`;
+
+		try {
+			await signInWithEmailAndPassword(auth, email, password);
+			navigate(role === "teacher" ? "/teacher" : "/student", { replace: true });
+		} catch (error) {
+			const messages = {
+				"auth/invalid-credential": "Username or password is incorrect.",
+				"auth/invalid-email": "Enter a valid username using letters or numbers.",
+				"auth/too-many-requests": "Too many attempts. Please wait and try again.",
+				"auth/network-request-failed": "Unable to connect. Check your internet connection and try again.",
+				"auth/operation-not-allowed": "Email and password sign-in is not enabled for this Firebase project.",
+			};
+			setNotice(messages[error.code] ?? "Unable to sign in. Please contact the Academy for help.");
+		} finally {
+			setIsSubmitting(false);
+		}
 	}
 
 	return (
 		<main className="min-h-screen px-5 pb-16 pt-32 md:pt-36">
 			<section className="mx-auto w-full max-w-md">
-				<div className="mb-8 text-center">
+				
+                <div className="mb-8 text-center">
 					<p className="text-sm font-bold uppercase tracking-[0.18em] text-[#C58B13]">
 						Bait An Noor Academy
 					</p>
@@ -31,10 +60,10 @@ export default function Login() {
 					<div className="grid grid-cols-2 gap-2 rounded-xl bg-gray-100 p-1" role="radiogroup" aria-label="Account type">
 						{roles.map(({ id, label, icon: Icon }) => (
 							<button
-								key={id}
+								key={id} //Gives React a unique identifier for each item in the list.
 								type="button"
-								role="radio"
-								aria-checked={role === id}
+								role="radio" //Indicates that this button is part of a radio group.
+								aria-checked={role === id} //Indicates whether this button is currently selected for screen readers.
 								onClick={() => {
 									setRole(id);
 									setNotice("");
@@ -65,6 +94,7 @@ export default function Login() {
 								placeholder="Enter your username"
 								className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none transition focus:border-[#C58B13] focus:ring-2 focus:ring-[#D4A037]/20"
 							/>
+							
 						</div>
 
 						<div>
@@ -76,7 +106,7 @@ export default function Login() {
 									id="password"
 									name="password"
 									type={showPassword ? "text" : "password"}
-									autoComplete={role === "student" ? "current-password" : "current-password"}
+									autoComplete="current-password"
 									required
 									placeholder="Enter your password"
 									className="w-full rounded-lg border border-gray-300 px-4 py-3 pr-12 text-gray-900 outline-none transition focus:border-[#C58B13] focus:ring-2 focus:ring-[#D4A037]/20"
@@ -94,9 +124,10 @@ export default function Login() {
 
 						<button
 							type="submit"
+							disabled={isSubmitting}
 							className="w-full rounded-lg bg-[#db9f2f] px-4 py-3 font-bold text-white transition-colors hover:bg-[#bf8b28] focus:outline-none focus:ring-2 focus:ring-[#D4A037] focus:ring-offset-2"
 						>
-							Sign in as {role}
+							{isSubmitting ? "Signing in..." : `Sign in as ${role}`}
 						</button>
 						{notice && (
 							<p className="rounded-lg bg-[#FFF4DD] px-4 py-3 text-sm leading-6 text-gray-700" role="status">

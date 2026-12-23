@@ -1,9 +1,26 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import logo from "../assets/logo.png";
-import { NavLink } from "react-router-dom";
+import { NavLink , useNavigate} from "react-router-dom";
+import { auth } from "../firebase";
+import { onAuthStateChanged, signOut } from "firebase/auth";
 
 function Header(){
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [user, setUser] = useState(null);
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+            setUser(currentUser);
+        });
+        return () => unsubscribe();
+    }, []);
+
+    const handleLogout = async () => {
+        await signOut(auth);
+        closeMenu();
+        navigate("/login", { replace: true });
+    };
 
     const toggleMenu = () => {
         setIsMenuOpen(!isMenuOpen);
@@ -13,8 +30,10 @@ function Header(){
         setIsMenuOpen(false);
     };
 
-    const isActive = ({ isActive }) => (isActive ? "text-[#39338b]" : "");
-   
+    const isTeacher = user?.email?.toLowerCase().endsWith("teacher@gmail.com") ?? false;
+    const portalPath = isTeacher ? "/teacher" : "/student";
+    const portalLabel = isTeacher ? "Dashboard" : "Notes";
+
     return (
         <header className="flex items-center gap-2 justify-between py-5 px-5 z-30 fixed w-full bg-white shadow md:px-12 md:py-6 ">
             <div className="flex items-center gap-4">
@@ -34,9 +53,29 @@ function Header(){
                     About Us
                 </NavLink>
 
-                <NavLink to="/login" className="button py-1 px-4 text-white rounded-[5px] hover:bg-[#BF8B28] ease-in">
-                    Log in
-                </NavLink>
+                {user && (
+                    <NavLink to={portalPath} className="hover:text-[#39338b] ease-in">
+                        {portalLabel}
+                    </NavLink>
+                )}
+
+                {user ? (
+                    <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="button py-1 px-4 text-white rounded-[5px] hover:bg-[#BF8B28] ease-in cursor-pointer"
+                    >
+                        Log out
+                    </button>
+                ) : (
+                    <NavLink
+                        to="/login"
+                        className="button py-1 px-4 text-white rounded-[5px] hover:bg-[#BF8B28] ease-in"
+                    >
+                        Log in
+                    </NavLink>
+                )}
+
             </nav>
 
             {/* hamburger menu */}
@@ -66,17 +105,36 @@ function Header(){
                         About Us
                     </NavLink>
 
-        
+                    {user && (
+                        <NavLink
+                            to={portalPath}
+                            className={({ isActive }) => isActive ? "bg-[#BF8B28] text-white -m-2 px-4 py-1 rounded ease-in" : "hover:text-[#39338b] ease-in px-2"}
+                            onClick={closeMenu}
+                        >
+                            {portalLabel}
+                        </NavLink>
+                    )}
 
-                    <NavLink 
-                        to="/login" 
-                        className="hover:text-[#39338b] ease-in px-2"
-                        style={{ color: "#BF8B28" }}
-                        onClick={closeMenu}
-                    >
-                        Log in
-                    </NavLink>
-                </nav>
+                    {user ? (
+                            <button
+                                type="button"
+                                onClick={handleLogout}
+                                className="hover:text-[#39338b] ease-in px-2 text-left cursor-pointer"
+                                style={{ color: "#BF8B28" }}
+                            >
+                                Log out
+                            </button>
+                        ) : (
+                            <NavLink
+                                to="/login"
+                                className="hover:text-[#39338b] ease-in px-2"
+                                style={{ color: "#BF8B28" }}
+                                onClick={closeMenu}
+                            >
+                                Log in
+                            </NavLink>
+                        )}
+                    </nav>
             )}
 
         </header>

@@ -5,6 +5,8 @@ import About from './pages/About'
 import Litarbiyah from './pages/Litarbiyah'
 import Litahdib from './pages/Litahdib'
 import Login from './pages/Login'
+import Teacher from './pages/Teacher'
+import Student from './pages/Student'
 import './App.css'
 
 function App() {
@@ -18,6 +20,8 @@ function App() {
         <Route path="/litarbiyah" element={<Litarbiyah />} />
         <Route path="/litahdib" element={<Litahdib />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/teacher" element={<Teacher />} />
+        <Route path="/student" element={<Student />} />
       </Routes>
    
     </>
