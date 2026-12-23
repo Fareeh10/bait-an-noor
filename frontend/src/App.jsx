@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Litarbiyah from './pages/Litarbiyah'
 import Litahdib from './pages/Litahdib'
+import Login from './pages/Login'
 import './App.css'
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/litarbiyah" element={<Litarbiyah />} />
         <Route path="/litahdib" element={<Litahdib />} />
+        <Route path="/login" element={<Login />} />
       </Routes>
    
     </>
