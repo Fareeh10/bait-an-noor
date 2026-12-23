@@ -48,7 +48,7 @@ const programs = [
 export default function Programs() {
   return (
     <section className="py-14">
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-6xl px-6">
 
         {/* Section Heading */}
         <h2 className="text-center text-3xl font-bold text-gray-900">

@@ -16,12 +16,52 @@ import {
 } from "firebase/storage";
 import { auth, storage } from "../firebase";
 
-const CLASSES = [
-  { id: "buds", name: "Buds", ages: "Ages 3–4" },
-  { id: "blooms", name: "Blooms", ages: "Ages 5–7" },
-  { id: "blossoms", name: "Blossoms", ages: "Ages 8–10" },
-  { id: "brilliants", name: "Brilliants", ages: "Ages 10–12" },
-  { id: "beacons", name: "Beacons", ages: "Ages 12–15" },
+const CLASS_CATEGORIES = [
+  {
+    id: 'buds',
+    level: 'Level 1',
+    name: 'Buds',
+    description: 'Manage and upload introductory lesson notes for Buds students.',
+    border: 'border-t-emerald-500',
+    badge: 'bg-emerald-50 text-emerald-600',
+    action: 'text-emerald-600',
+  },
+  {
+    id: 'blooms',
+    level: 'Level 2',
+    name: 'Blooms',
+    description: 'Manage and upload foundational lesson notes for Blooms students.',
+    border: 'border-t-amber-500',
+    badge: 'bg-amber-50 text-amber-600',
+    action: 'text-amber-600',
+  },
+  {
+    id: 'blossoms',
+    level: 'Level 3',
+    name: 'Blossoms',
+    description: 'Manage and upload intermediate lesson notes for Blossoms students.',
+    border: 'border-t-pink-500',
+    badge: 'bg-pink-50 text-pink-600',
+    action: 'text-pink-600',
+  },
+  {
+    id: 'brilliants',
+    level: 'Level 4',
+    name: 'Brilliants',
+    description: 'Manage and upload advanced lesson notes for Brilliants students.',
+    border: 'border-t-blue-500',
+    badge: 'bg-blue-50 text-blue-600',
+    action: 'text-blue-600',
+  },
+  {
+    id: 'beacons',
+    level: 'Level 5',
+    name: 'Beacons',
+    description: 'Manage and upload senior-level lesson notes for Beacons students.',
+    border: 'border-t-violet-500',
+    badge: 'bg-violet-50 text-violet-600',
+    action: 'text-violet-600',
+  },
 ];
 
 export default function Teacher() {
@@ -32,6 +72,10 @@ export default function Teacher() {
   const [notes, setNotes] = useState({});
   const [progress, setProgress] = useState({});
   const [messages, setMessages] = useState({});
+
+  const handleCardClick = (classId) => {
+    navigate(`/teacher/notes/${classId}`);
+  };
 
   useEffect(() => onAuthStateChanged(auth, (currentUser) => {
     setUser(currentUser);
@@ -143,103 +187,51 @@ export default function Teacher() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 pt-32.5">
-      {/* Header Row */}
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <span className="inline-block rounded-full bg-[#D4A037]/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#A6761E]">
-            Teacher Portal
-          </span>
-          <h1 className="mt-2 text-2xl font-bold text-gray-900 capitalize">
-            Welcome back, {username}
+    <div className="min-h-screen bg-slate-50 px-5 py-10 pt-[130px] text-slate-800">
+      <div className="mx-auto max-w-6xl">
+        <header className="mb-10 text-center">
+          <h1 className="mb-2 text-3xl font-bold text-slate-900">
+            Upload Notes
           </h1>
-          <p className="text-sm text-gray-600">
-            Upload and manage learning notes for your classes.
+          <p className="text-base text-slate-500">
+            Select a class category to view or upload HTML lesson notes.
           </p>
-        </div>
+        </header>
 
-        <button
-          type="button"
-          onClick={handleLogout}
-          disabled={signingOut}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-[#D4A037] hover:text-[#A6761E] disabled:opacity-60"
-        >
-          <LogOut className="h-4 w-4" aria-hidden="true" />
-          {signingOut ? "Signing out..." : "Sign out"}
-        </button>
-      </div>
-
-      <section aria-labelledby="class-notes-heading">
-        <div className="mb-5 flex items-center gap-3">
-          <BookOpen className="h-5 w-5 text-[#A6761E]" aria-hidden="true" />
-          <h2 id="class-notes-heading" className="text-lg font-semibold text-gray-900">
-            Class notes
-          </h2>
-        </div>
-
-        <div className="space-y-4">
-          {CLASSES.map((classItem) => (
-            <article key={classItem.id} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900">{classItem.name}</h3>
-                  <p className="mt-1 text-sm text-gray-500">{classItem.ages}</p>
-                </div>
-                <label className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#D4A037] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#B88628]">
-                  <Upload className="h-4 w-4" aria-hidden="true" />
-                  Upload notes
-                  <input
-                    type="file"
-                    accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png"
-                    className="sr-only"
-                    onChange={(event) => {
-                      handleUpload(classItem, event.target.files?.[0]);
-                      event.target.value = "";
-                    }}
-                    aria-label={`Upload notes for ${classItem.name}`}
-                  />
-                </label>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {CLASS_CATEGORIES.map((cls) => (
+            <div
+              key={cls.id}
+              onClick={() => handleCardClick(cls.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') handleCardClick(cls.id);
+              }}
+              role="button"
+              tabIndex={0}
+              className={`flex cursor-pointer flex-col justify-between rounded-2xl border-t-4 bg-white p-7 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg ${cls.border}`}
+            >
+              <div>
+                <span
+                  className={`mb-4 inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${cls.badge}`}
+                >
+                  {cls.level}
+                </span>
+                <h2 className="mb-2 text-2xl font-bold text-slate-900">
+                  {cls.name}
+                </h2>
+                <p className="mb-5 text-sm leading-relaxed text-slate-500">
+                  {cls.description}
+                </p>
               </div>
-
-              {progress[classItem.id] != null && (
-                <div className="mt-4" aria-live="polite">
-                  <div className="mb-1 flex justify-between text-xs text-gray-600">
-                    <span>Uploading notes</span><span>{progress[classItem.id]}%</span>
-                  </div>
-                  <progress className="h-2 w-full accent-[#D4A037]" value={progress[classItem.id]} max="100" />
-                </div>
-              )}
-
-              {messages[classItem.id] && (
-                <p className="mt-3 text-sm text-gray-600" role="status">{messages[classItem.id]}</p>
-              )}
-
-              <div className="mt-4 border-t border-gray-100 pt-3">
-                {(notes[classItem.id] ?? []).length === 0 ? (
-                  <p className="text-sm text-gray-500">No notes uploaded yet.</p>
-                ) : (
-                  <ul className="space-y-2">
-                    {notes[classItem.id].map((note) => (
-                      <li key={note.url} className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                        <span className="inline-flex min-w-0 items-center gap-2 text-gray-700">
-                          <FileText className="h-4 w-4 shrink-0 text-[#A6761E]" aria-hidden="true" />
-                          <span className="break-all">{note.name}</span>
-                        </span>
-                        <a href={note.url} target="_blank" rel="noreferrer" className="font-semibold text-[#39338b] hover:underline">
-                          Open
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </article>
+              <span
+                className={`flex items-center gap-1.5 text-sm font-semibold ${cls.action}`}
+              >
+                Open Notes <span aria-hidden="true">&rarr;</span>
+              </span>
+            </div>
           ))}
         </div>
-        <p className="mt-4 text-xs leading-5 text-gray-500">
-          Accepted files: PDF, Word, PowerPoint, JPG, or PNG. Maximum size: 20 MB.
-        </p>
-      </section>
-    </main>
+      </div>
+    </div>
   );
 }
