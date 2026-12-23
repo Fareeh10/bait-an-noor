@@ -17,7 +17,7 @@ export default function Login() {
 	}
 
 	return (
-		<main className="min-h-screen bg-[#f7f7f5] px-5 pb-16 pt-32 md:pt-36">
+		<main className="min-h-screen px-5 pb-16 pt-32 md:pt-36">
 			<section className="mx-auto w-full max-w-md">
 				<div className="mb-8 text-center">
 					<p className="text-sm font-bold uppercase tracking-[0.18em] text-[#C58B13]">

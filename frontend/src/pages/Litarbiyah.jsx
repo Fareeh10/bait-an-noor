@@ -19,8 +19,8 @@ const programs = [
     description:
       "First steps in Qur'an, Arabic sounds, and love for Deen through short, interactive sessions.",
     icon: Sprout,
-    iconBackground: "bg-[#edf3eb]",
-    iconColor: "text-[#58765e]",
+    iconBackground: "bg-[#fff4dd]",
+    iconColor: "text-[#b78019]",
     focus: "First Steps in Quran, Arabic Sounds & Love for Deen",
     overview:
       "Designed for our youngest beginners, Pre-KG introduces Islamic learning through short, lively, and interactive sessions tailored to young attention spans—building early familiarity with Arabic letters, short Surahs, and foundational Islamic habits.",
@@ -72,8 +72,8 @@ const programs = [
     description:
       "Strengthening Tajweed fluency, Aqeedah, and everyday Islamic practice.",
     icon: Flower2,
-    iconBackground: "bg-[#f8ece8]",
-    iconColor: "text-[#a75f50]",
+    iconBackground: "bg-[#fff4dd]",
+    iconColor: "text-[#b78019]",
     focus: "Tajweed Fluency, Aqeedah & Everyday Islamic Practice",
     overview:
       "Children transition from early recognition to fluent Quran recitation and applying Islamic teachings in their daily routines.",
@@ -104,8 +104,8 @@ const programs = [
     description:
       "Developing confident young Muslims through Tajweed, Thadabbur, and applied Fiqh.",
     icon: Gem,
-    iconBackground: "bg-[#e9f2f2]",
-    iconColor: "text-[#3f7880]",
+    iconBackground: "bg-[#fff4dd]",
+    iconColor: "text-[#b78019]",
     focus: "Tajweed & Thadabbur, Applied Fiqh & Confident Islamic Identity",
     overview:
       "Designed for older learners ready for deeper understanding, Juniors integrates reflective Quran study, practical jurisprudence (Fiqh), and structured Arabic language skills.",
@@ -136,8 +136,8 @@ const programs = [
     description:
       "Preparing young women with advanced Qur'anic reflection, Fiqh, and confident faith.",
     icon: Lightbulb,
-    iconBackground: "bg-[#edf1f6]",
-    iconColor: "text-[#536f8b]",
+    iconBackground: "bg-[#fff4dd]",
+    iconColor: "text-[#b78019]",
     focus:
       "Advanced Quranic Reflection, Jurisprudence for Young Women & Confident Faith",
     overview:
@@ -170,8 +170,8 @@ const programs = [
     description:
       "Qur'an memorization, Tajweed mastery, and structured revision alongside school.",
     icon: BookOpen,
-    iconBackground: "bg-[#eff2e7]",
-    iconColor: "text-[#64743f]",
+    iconBackground: "bg-[#fff4dd]",
+    iconColor: "text-[#b78019]",
     focus:
       "Precision Quran Memorization, Tajweed Mastery & Consistent Revision",
     overview:
@@ -247,7 +247,7 @@ export default function Litarbiyah() {
         {/* Programs */}
         <div className="mt-8">
           <h3 className="text-center text-2xl font-bold text-gray-900">
-            Our Learning Journey
+            Programs for Every Stage
           </h3>
 
           <p className="mt-5 text-center text-gray-500">
