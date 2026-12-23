@@ -61,7 +61,7 @@ export default function Programs() {
         </p>
 
         {/* Program Cards */}
-        <div className="mx-auto mt-10 grid max-w-5xl gap-8 md:grid-cols-2">
+        <div className="mx-auto mt-10 grid max-w-[90%] gap-8 md:grid-cols-2">
 
           {programs.map((program) => {
             const Icon = program.icon;
