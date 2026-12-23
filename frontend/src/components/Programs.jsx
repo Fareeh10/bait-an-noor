@@ -51,11 +51,11 @@ export default function Programs() {
       <div className="mx-auto max-w-7xl px-6">
 
         {/* Section Heading */}
-        <h2 className="text-center text-3xl font-bold text-gray-900">
+        <h2 className="text-center text-2xl font-bold text-gray-900">
           Explore Our Programs
         </h2>
 
-        <p className="mx-auto mt-4 max-w-2xl text-center text-lg leading-8 text-gray-500">
+        <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-gray-500">
           Meaningful learning experiences designed to nurture
           knowledge, strengthen character and inspire lifelong growth.
         </p>
