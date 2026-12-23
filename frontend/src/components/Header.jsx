@@ -71,6 +71,7 @@ function Header(){
                     <NavLink 
                         to="/login" 
                         className="hover:text-[#39338b] ease-in px-2"
+                        style={{ color: "#BF8B28" }}
                         onClick={closeMenu}
                     >
                         Log in
