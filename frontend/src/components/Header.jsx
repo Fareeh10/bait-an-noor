@@ -66,44 +66,14 @@ function Header(){
                         About Us
                     </NavLink>
 
-                    <NavLink 
-                        to="programs" 
-                        className={({ isActive }) => isActive ? "bg-[#BF8B28] text-white -m-2 px-4 py-1 rounded ease-in" : "hover:text-[#39338b] ease-in px-2"}
-                        onClick={closeMenu}
-                    >
-                        Programs
-                    </NavLink>
+        
 
                     <NavLink 
-                        to="teachers" 
-                        className={({ isActive }) => isActive ? "bg-[#BF8B28] text-white -m-2 px-4 py-1 rounded ease-in" : "hover:text-[#39338b] ease-in px-2"}
-                        onClick={closeMenu}
-                    >
-                        Teachers
-                    </NavLink>
-
-                    <NavLink 
-                        to="gallery" 
-                        className={({ isActive }) => isActive ? "bg-[#BF8B28] text-white -m-2 px-4 py-1 rounded ease-in" : "hover:text-[#39338b] ease-in px-2"}
-                        onClick={closeMenu}
-                    >
-                        Gallery
-                    </NavLink>
-
-                    <NavLink 
-                        to="contact" 
-                        className={({ isActive }) => isActive ? "bg-[#BF8B28] text-white -m-2 px-4 py-1 rounded ease-in" : "hover:text-[#39338b] ease-in px-2"}
-                        onClick={closeMenu}
-                    >
-                        Contact
-                    </NavLink>
-
-                    <NavLink 
-                        to="register" 
+                        to="/login" 
                         className="hover:text-[#39338b] ease-in px-2"
                         onClick={closeMenu}
                     >
-                        Register
+                        Log in
                     </NavLink>
                 </nav>
             )}
