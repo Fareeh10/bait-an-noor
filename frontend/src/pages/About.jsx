@@ -56,7 +56,7 @@ export default function About() {
       </section>
 
       {/* Mission and vision */}
-      <section className="bg-[#f8f8fc] py-15">
+      <section className="bg-[#d0d0d041] py-15">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-8 md:grid-cols-2">
             <article className="rounded-3xl bg-white p-8 shadow-sm md:p-10">
@@ -139,6 +139,30 @@ export default function About() {
                 Coming soon
               </Link>
             </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Founder */}
+      <section className="py-16 md:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 md:grid-cols-[0.7fr_1.3fr] md:gap-14">
+          <div className="flex aspect-square max-w-sm items-center justify-center rounded-2xl bg-[#d0d0d041] text-6xl font-bold text-[#D4A037]">
+            FK
+          </div>
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4A037]">
+              Meet the Founder
+            </p>
+            <h2 className="mt-3 text-3xl font-bold text-gray-900 md:text-4xl">
+              Faseeha Koduvali
+            </h2>
+            <p className="mt-5 leading-8 text-gray-600">
+              [Placeholder biography] Faseeha Koduvali founded Bait An Noor
+              Academy with a vision to make meaningful Islamic learning
+              accessible to learners and families. Add her background,
+              qualifications, teaching experience, and what inspired her to
+              establish the academy here.
+            </p>
           </div>
         </div>
       </section>
