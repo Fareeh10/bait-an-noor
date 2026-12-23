@@ -5,6 +5,7 @@ import {
   HeartHandshake,
   Users,
   ArrowRight,
+  Compass,
 } from "lucide-react";
 
 const values = [
@@ -22,6 +23,11 @@ const values = [
     icon: Users,
     title: "A Nurturing Community",
     text: "Supportive, engaging learning environments for children, teens, and adult women.",
+  },
+  {
+    icon: Compass,
+    title: "Learning with Purpose",
+    text: "Connecting what learners study with thoughtful practice in their everyday lives.",
   },
 ];
 
@@ -90,66 +96,10 @@ export default function About() {
         </div>
       </section>
 
-      {/* Learning pathways */}
-      <section className="py-15">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4A037]">
-              Learning for Every Stage
-            </p>
-            <h2 className="mt-4 text-3xl font-bold text-gray-900 md:text-4xl">
-              Two distinct pathways, one shared purpose
-            </h2>
-          </div>
-
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
-            <article className="rounded-3xl border border-gray-100 p-8 shadow-sm">
-              <span className="text-sm font-semibold text-[#D4A037]">AGES 3–15</span>
-              <h3 className="mt-3 text-2xl font-bold text-gray-900">
-                Bait An Noor Litarbiyah
-              </h3>
-              <p className="mt-4 leading-7 text-gray-600">
-                A progressive children's and youth programme nurturing Qur'an
-                reading, Arabic, Islamic Studies, memorisation, manners, and
-                confidence at an age-appropriate pace.
-              </p>
-              <Link
-                to="/litarbiyah"
-                className="mt-6 inline-flex items-center gap-2 font-semibold text-[#39338b]"
-              >
-                Explore youth programmes
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </article>
-
-            <article className="rounded-3xl border border-gray-100 p-8 shadow-sm">
-              <span className="text-sm font-semibold text-[#D4A037]">WOMEN</span>
-              <h3 className="mt-3 text-2xl font-bold text-gray-900">
-                Bait An Noor Litahdib
-              </h3>
-              <p className="mt-4 leading-7 text-gray-600">
-                A learning pathway for women seeking authentic knowledge at
-                every stage of life, rooted in the Qur'an and Sunnah and centred
-                on faith, personal growth, and beneficial practice.
-              </p>
-              <Link
-                to=""
-                className="mt-6 inline-flex items-center gap-2 font-semibold text-[#39338b]"
-              >
-                Coming soon
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
-
       {/* Founder */}
       <section className="py-16 md:py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 md:grid-cols-[0.7fr_1.3fr] md:gap-14">
-          <div className="flex aspect-square max-w-sm items-center justify-center rounded-2xl bg-[#d0d0d041] text-6xl font-bold text-[#D4A037]">
-            FK
-          </div>
-          <div>
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4A037]">
               Meet the Founder
             </p>
@@ -167,8 +117,9 @@ export default function About() {
         </div>
       </section>
 
+
       {/* Values */}
-      <section className="bg-[#FFF9EC] py-15">
+      <section className="bg-[#d0d0d041] py-15">
         <div className="mx-auto max-w-7xl px-6">
           <div className="max-w-2xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4A037]">
@@ -208,7 +159,7 @@ export default function About() {
             href="https://wa.me/917356276386?text=Hello%20Bait%20an%20Noor,%20I%20would%20like%20to%20know%20more%20about%20the%20academy"
             className="rounded-lg bg-white px-6 py-3 font-bold text-gray-900 transition-colors hover:text-[#5f349a]"
           >
-            Contact the Academy
+            Contact Us
           </a>
         </div>
       </section>
