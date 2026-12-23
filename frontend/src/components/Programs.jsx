@@ -29,7 +29,7 @@ const programs = [
     title: "Bait an Noor Litahdib",
     age: "Ladies",
     description:
-      "Nurturing faith, deepening Islamic knowledge and building a meaningful connection with Islam.",
+      "Nurturing faith, deepening Islamic knowledge and building a meaningful connection through guided learning.",
     icon: Venus,
 
     colors: {
@@ -51,7 +51,7 @@ export default function Programs() {
       <div className="mx-auto max-w-7xl px-6">
 
         {/* Section Heading */}
-        <h2 className="text-center text-2xl font-bold text-gray-900">
+        <h2 className="text-center text-3xl font-bold text-gray-900">
           Explore Our Programs
         </h2>
 
@@ -61,7 +61,7 @@ export default function Programs() {
         </p>
 
         {/* Program Cards */}
-        <div className="mx-auto mt-10 grid max-w-[90%] gap-8 md:grid-cols-2">
+        <div className="mx-auto mt-10 grid max-w-[3xl] gap-8 md:grid-cols-2">
 
           {programs.map((program) => {
             const Icon = program.icon;
