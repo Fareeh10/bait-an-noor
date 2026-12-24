@@ -7,6 +7,13 @@ import {
   BookOpen,
 } from "lucide-react";
 
+import budsImage from "../assets/buds.png";
+import bloomsImage from "../assets/blooms.png";
+import blossomsImage from "../assets/blossoms.png";
+import brilliantsImage from "../assets/brilliant.png";
+import beaconsImage from "../assets/beacon.png";
+import hifdhImage from "../assets/hifdh.png";
+
 import { useEffect, useState } from "react";
 
 import { X, Sparkles, CheckCircle2, Clock } from "lucide-react";
@@ -18,9 +25,8 @@ const programs = [
     grade: "Pre-KG",
     description:
       "First steps in Qur'an, Arabic sounds, and love for Deen through short, interactive sessions.",
+    image: budsImage,
     icon: Sprout,
-    iconBackground: "bg-[#fff4dd]",
-    iconColor: "text-[#b78019]",
     focus: "First Steps in Quran, Arabic Sounds & Love for Deen",
     overview:
       "Designed for our youngest beginners, Pre-KG introduces Islamic learning through short, lively, and interactive sessions tailored to young attention spans—building early familiarity with Arabic letters, short Surahs, and foundational Islamic habits.",
@@ -43,9 +49,8 @@ const programs = [
     grade: "KG",
     description:
       "Engaging lessons in Qur'an reading, basic Deen, and good manners.",
+    image: bloomsImage,
     icon: Leaf,
-    iconBackground: "bg-[#fff4dd]",
-    iconColor: "text-[#b78019]",
     focus: "Early Quran Reading, Foundational Deen & Good Manners",
     overview:
       "At this stage, children build a strong, joyful connection with the Quran and Islamic values through interactive guidance, step-by-step recitation, and engaging stories.",
@@ -71,9 +76,8 @@ const programs = [
     grade: "Sub-Juniors",
     description:
       "Strengthening Tajweed fluency, Aqeedah, and everyday Islamic practice.",
+    image: blossomsImage,
     icon: Flower2,
-    iconBackground: "bg-[#fff4dd]",
-    iconColor: "text-[#b78019]",
     focus: "Tajweed Fluency, Aqeedah & Everyday Islamic Practice",
     overview:
       "Children transition from early recognition to fluent Quran recitation and applying Islamic teachings in their daily routines.",
@@ -103,9 +107,8 @@ const programs = [
     grade: "Juniors",
     description:
       "Developing confident young Muslims through Tajweed, Thadabbur, and applied Fiqh.",
+    image: brilliantsImage,
     icon: Gem,
-    iconBackground: "bg-[#fff4dd]",
-    iconColor: "text-[#b78019]",
     focus: "Tajweed & Thadabbur, Applied Fiqh & Confident Islamic Identity",
     overview:
       "Designed for older learners ready for deeper understanding, Juniors integrates reflective Quran study, practical jurisprudence (Fiqh), and structured Arabic language skills.",
@@ -135,9 +138,8 @@ const programs = [
     grade: "Seniors • Advanced Level",
     description:
       "Preparing young women with advanced Qur'anic reflection, Fiqh, and confident faith.",
+    image: beaconsImage,
     icon: Lightbulb,
-    iconBackground: "bg-[#fff4dd]",
-    iconColor: "text-[#b78019]",
     focus:
       "Advanced Quranic Reflection, Jurisprudence for Young Women & Confident Faith",
     overview:
@@ -169,9 +171,8 @@ const programs = [
     grade: "Memorization Track",
     description:
       "Qur'an memorization, Tajweed mastery, and structured revision alongside school.",
+    image: hifdhImage,
     icon: BookOpen,
-    iconBackground: "bg-[#fff4dd]",
-    iconColor: "text-[#b78019]",
     focus:
       "Precision Quran Memorization, Tajweed Mastery & Consistent Revision",
     overview:
@@ -224,7 +225,7 @@ export default function Litarbiyah() {
         {/* Introduction */}
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-block rounded-full bg-[#FFF4DD] px-5 py-2 text-sm font-semibold tracking-wide text-[#C58B13]">
-            BAIT AN NOOR LITARBIYA
+            BAIT AN NOOR LITARBIYAH
           </span>
 
           <h2 className="mt-6 text-3xl font-bold leading-tight text-gray-900 md:text-4xl">
@@ -256,38 +257,40 @@ export default function Litarbiyah() {
 
           <div className="mt-10 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
             {programs.map((program) => {
-              const Icon = program.icon;
-
               return (
                 <div
                   key={program.title}
-                  className="group relative overflow-hidden rounded-3xl border border-[#D4A037] bg-white p-6 transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+                  className="group relative overflow-hidden rounded-3xl border border-[#D4A037] bg-white transition duration-300 hover:-translate-y-2 hover:shadow-xl"
                 >
-                  <div className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full ${program.iconBackground} transition group-hover:scale-110`}>
-                    <Icon size={30} className={program.iconColor} />
+                  <img
+                    src={program.image}
+                    alt={`${program.title} students learning`}
+                    className="aspect-[5/3] w-full object-cover"
+                  />
+
+                  <div className="p-6">
+                    <h3 className="text-center font-bold text-gray-900">
+                      {program.title}
+                    </h3>
+
+                    <div className="mt-3 flex justify-center">
+                      <span className="rounded-full bg-[#FFF4DD] px-4 py-1 text-sm font-semibold text-[#C58B13]">
+                        {program.age}
+                      </span>
+                    </div>
+
+                    <p className="mb-5 mt-4 text-center leading-7 text-gray-600">
+                      {program.description}
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProgram(program)}
+                      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#D4A037] py-3 font-semibold text-white transition hover:bg-[#BF8B28]"
+                    >
+                      Explore Program
+                    </button>
                   </div>
-
-                  <h3 className="mt-4 text-center font-bold text-gray-900">
-                    {program.title}
-                  </h3>
-
-                  <div className="mt-3 flex justify-center">
-                    <span className="rounded-full bg-[#FFF4DD] px-4 py-1 text-sm font-semibold text-[#C58B13]">
-                      {program.age}
-                    </span>
-                  </div>
-
-                  <p className="mb-5 mt-4 text-center leading-7 text-gray-600">
-                    {program.description}
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProgram(program)}
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#D4A037] py-3 font-semibold text-white transition hover:bg-[#BF8B28]"
-                  >
-                    Explore Program
-                  </button>
                 </div>
               );
             })}
