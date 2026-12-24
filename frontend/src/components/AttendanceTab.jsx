@@ -330,7 +330,7 @@ export default function AttendanceTab() {
           type="button"
           onClick={handleSave}
           disabled={saving || loading || students.length === 0}
-          className="rounded-xl bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 disabled:opacity-50"
+          className="rounded-xl px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition button hover:bg-[#BF8B28] disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save Attendance"}
         </button>
