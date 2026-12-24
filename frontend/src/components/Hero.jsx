@@ -7,7 +7,7 @@ function Hero(){
 
             <div className="flex flex-col max-w-[1350px] gap-8 lg:flex-row justify-center gap-0">
 
-                <div className="flex flex-col gap-4 pt-9 md:gap-6 w-full md:items-center lg:pl-6 items-start lg:w-1/2">  
+                <div className="flex flex-col gap-4 md:gap-6 w-full md:items-center lg:pl-6 pt-9 items-start lg:w-1/2">  
                     
                     <div className="flex flex-col gap-3 md:gap-6 md:items-center lg:items-start">
                         <h1 className="sansation-bold primary-color text-[clamp(3rem,7vw,72px)] leading-none md:text-center lg:text-left">
