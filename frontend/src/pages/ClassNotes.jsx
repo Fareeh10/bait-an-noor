@@ -240,13 +240,13 @@ const ClassNotes = () => {
                   </button> */}
                   <button
                     onClick={() => handleOpenInNewTab(note)}
-                    className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                    className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700 transition hover:border-blue-300 hover:bg-blue-100"
                   >
                     View
                   </button>
                   <button
                     onClick={() => handleDeleteNote(note)}
-                    className="rounded-lg px-3 py-2 text-sm bg-red-500 shadow-sm  text-white transition hover:bg-red-700"
+                    className="rounded-lg bg-rose-600 px-3 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-rose-700"
                   >
                     Delete
                   </button>
