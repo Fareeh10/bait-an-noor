@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
   collection,
@@ -13,16 +12,17 @@ import {
 import { db } from "../firebase";
 
 const BATCHES = [
-  { id: "buds_mal", name: "Buds" },
+  { id: "buds_mal", name: "Buds - Malayalam" },
   { id: "blooms_mal", name: "Blooms - Malayalam" },
-  { id: "blossoms_mal", name: "Blossoms - Malayalam" },
-  { id: "blossoms_eng", name: "Blossoms - English" },
-  { id: "brilliants1_mal", name: "Brilliants 1 - Malayalam" },
-  { id: "brilliants2_mal", name: "Brilliants 2 - Malayalam" },
-  { id: "brilliants1_eng", name: "Brilliants 1 - English" },
-  { id: "brilliants2_eng", name: "Brilliants 2 - English" },
-  { id: "beacons_eng", name: "Beacons - English" },
 ];
+
+// { id: "blossoms_mal", name: "Blossoms - Malayalam" },
+//   { id: "blossoms_eng", name: "Blossoms - English" },
+//   { id: "brilliants1_mal", name: "Brilliants 1 - Malayalam" },
+//   { id: "brilliants2_mal", name: "Brilliants 2 - Malayalam" },
+//   { id: "brilliants1_eng", name: "Brilliants 1 - English" },
+//   { id: "brilliants2_eng", name: "Brilliants 2 - English" },
+//   { id: "beacons_eng", name: "Beacons - English" },
 
 // Fallback demo data so your prototype works even before adding students to Firestore
 const DEMO_STUDENTS = {
@@ -86,7 +86,6 @@ export default function AttendanceTab() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
 
-  // Fetch students & any existing attendance record when batch or date changes
   useEffect(() => {
     let isCurrent = true;
 
@@ -95,23 +94,26 @@ export default function AttendanceTab() {
       setMessage("");
 
       try {
-        // 1. Fetch students for the selected batch from Firestore
-        const q = query(
+        let loadedStudents = [];
+
+        // In Firestore, documents are stored under the "students" collection.
+        // Each batch document has a `batch` field and a `students` array.
+        const studentsQuery = query(
           collection(db, "students"),
           where("batch", "==", selectedBatch)
         );
-        const studentSnap = await getDocs(q);
+        const studentSnap = await getDocs(studentsQuery);
 
-        let loadedStudents = [];
         if (!studentSnap.empty) {
-          loadedStudents = studentSnap.docs.map((d) => ({
-            id: d.id,
-            name: d.data().name || "Unnamed Student",
+          const namesArray = studentSnap.docs[0].data().students || [];
+          loadedStudents = namesArray.map((name) => ({
+            id: name,
+            name,
           }));
           if (isCurrent) setUsingDemoData(false);
         } else {
-          // Use demo students if Firestore 'students' collection is empty
-          loadedStudents = DEMO_STUDENTS[selectedBatch] || [];
+
+            loadedStudents = DEMO_STUDENTS[selectedBatch] || [];
           if (isCurrent) setUsingDemoData(true);
         }
 
@@ -126,7 +128,6 @@ export default function AttendanceTab() {
             initialRecords[s.id] = saved[s.id] || "present";
           });
         } else {
-          // Default everyone to "present" for faster roll call
           loadedStudents.forEach((s) => {
             initialRecords[s.id] = "present";
           });
@@ -201,7 +202,7 @@ export default function AttendanceTab() {
             <select
                 value={selectedBatch}
                 onChange={(e) => setSelectedBatch(e.target.value)}
-                className="h-[42px] w-full appearance-none rounded-xl border border-slate-300 bg-slate-50 px-3.5 pr-9 text-sm font-medium text-slate-800 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
+                className="h-10.5 w-full appearance-none rounded-xl border border-slate-300 bg-slate-50 px-3.5 pr-9 text-sm font-medium text-slate-800 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
             >
                 {BATCHES.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -232,9 +233,9 @@ export default function AttendanceTab() {
       {/* Demo Data Notice */}
       {usingDemoData && !loading && (
         <div className="mb-4 rounded-lg bg-amber-50 px-3.5 py-2 text-xs text-amber-800">
-          Showing demo students. Add documents to the Firestore{" "}
-          <strong>students</strong> collection (with <code>name</code> and{" "}
-          <code>batch</code>) to load real names automatically.
+          Showing demo students. Add a batch document at <strong>student/{selectedBatch}</strong>{" "}
+          with a <code>students</code> array, or add student documents with <code>name</code>{" "}
+          and <code>batch</code> fields.
         </div>
       )}
 
