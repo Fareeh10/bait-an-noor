@@ -42,11 +42,7 @@ function Footer(){
           <div>
             <h4 className="font-heading font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/" className="opacity-90 hover:opacity-100 transition-opacity">
-                  Home
-                </Link>
-              </li>
+          
               <li>
                 <Link to="/about" className="opacity-90 hover:opacity-100 transition-opacity">
                   About Us

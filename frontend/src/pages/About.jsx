@@ -153,7 +153,7 @@ export default function About() {
           </p>
           <a
             href="https://wa.me/917356276386?text=Hello%20Bait%20an%20Noor,%20I%20would%20like%20to%20know%20more%20about%20the%20academy"
-            className="rounded-lg bg-white px-6 py-3 font-bold text-gray-900 transition-colors hover:text-[#5f349a] bg-[#dad9d9]"
+            className="px-6 py-3 bg-white text-black shadow-2xl rounded-lg hover:text-[#5f349a] sansation-bold transition-colors duration-300"
           >
             Contact Us
           </a>

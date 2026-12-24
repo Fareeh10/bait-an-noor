@@ -1,12 +1,3 @@
-import {
-  Sprout,
-  Leaf,
-  Flower2,
-  Gem,
-  Lightbulb,
-  BookOpen,
-} from "lucide-react";
-
 import budsImage from "../assets/buds.svg";
 import bloomsImage from "../assets/blooms.svg";
 import blossomsImage from "../assets/blossoms.svg";
@@ -16,7 +7,7 @@ import hifdhImage from "../assets/hifdh.svg";
 
 import { useEffect, useState } from "react";
 
-import { X, Sparkles, CheckCircle2, Clock } from "lucide-react";
+import { X, CheckCircle2, Clock } from "lucide-react";
 
 const programs = [
   {
@@ -26,10 +17,9 @@ const programs = [
     description:
       "First steps in Qur'an, Arabic sounds, and love for Deen through short, interactive sessions.",
     image: budsImage,
-    icon: Sprout,
-    focus: "First Steps in Quran, Arabic Sounds & Love for Deen",
+    focus: "Arabic sounds, first Surahs & love of Deen",
     overview:
-      "Designed for our youngest beginners, Pre-KG introduces Islamic learning through short, lively, and interactive sessions tailored to young attention spans—building early familiarity with Arabic letters, short Surahs, and foundational Islamic habits.",
+      "Short, playful sessions introduce Arabic letters, simple Surahs and everyday Islamic habits.",
     highlights: [
       {
         heading: "Quran + Noorani",
@@ -50,10 +40,9 @@ const programs = [
     description:
       "Engaging lessons in Qur'an reading, basic Deen, and good manners.",
     image: bloomsImage,
-    icon: Leaf,
-    focus: "Early Quran Reading, Foundational Deen & Good Manners",
+    focus: "Qur'an reading, foundational Deen & manners",
     overview:
-      "At this stage, children build a strong, joyful connection with the Quran and Islamic values through interactive guidance, step-by-step recitation, and engaging stories.",
+      "Children build confidence through step-by-step recitation, Islamic stories and daily values.",
     highlights: [
       {
         heading: "Quran & Noorani Qaida",
@@ -77,10 +66,9 @@ const programs = [
     description:
       "Strengthening Tajweed fluency, Aqeedah, and everyday Islamic practice.",
     image: blossomsImage,
-    icon: Flower2,
-    focus: "Tajweed Fluency, Aqeedah & Everyday Islamic Practice",
+    focus: "Tajweed, Aqeedah & daily practice",
     overview:
-      "Children transition from early recognition to fluent Quran recitation and applying Islamic teachings in their daily routines.",
+      "Learners develop fluent recitation and connect Islamic teachings with everyday life.",
     highlights: [
       {
         heading: "Quran",
@@ -108,10 +96,9 @@ const programs = [
     description:
       "Developing confident young Muslims through Tajweed, Thadabbur, and applied Fiqh.",
     image: brilliantsImage,
-    icon: Gem,
-    focus: "Tajweed & Thadabbur, Applied Fiqh & Confident Islamic Identity",
+    focus: "Tajweed, reflection & applied Fiqh",
     overview:
-      "Designed for older learners ready for deeper understanding, Juniors integrates reflective Quran study, practical jurisprudence (Fiqh), and structured Arabic language skills.",
+      "A deeper track combining reflective Qur'an study, practical Fiqh and structured Arabic.",
     highlights: [
       {
         heading: "Quran (Tajweed & Thadabbur)",
@@ -135,15 +122,13 @@ const programs = [
   {
     title: "Beacons",
     age: "Ages 12–15 (Girls)",
-    grade: "Seniors • Advanced Level",
+    grade: "Seniors",
     description:
       "Preparing young women with advanced Qur'anic reflection, Fiqh, and confident faith.",
     image: beaconsImage,
-    icon: Lightbulb,
-    focus:
-      "Advanced Quranic Reflection, Jurisprudence for Young Women & Confident Faith",
+    focus: "Advanced Qur'an, Fiqh & confident faith",
     overview:
-      "Tailored exclusively for adolescent girls in a supportive, mentorship-driven environment, Seniors moves beyond basics into analytical Islamic understanding, advanced Quran recitation, and navigating modern teenage life with strong Islamic values.",
+      "A girls-only mentorship setting for deeper Islamic study and guidance through teenage life.",
     highlights: [
       {
         heading: "Advanced Quran (Deep Thadabbur)",
@@ -168,15 +153,13 @@ const programs = [
   {
     title: "Hifdh Kids",
     age: "All Youth Ages",
-    grade: "Memorization Track",
+    grade: "",
     description:
       "Qur'an memorization, Tajweed mastery, and structured revision alongside school.",
     image: hifdhImage,
-    icon: BookOpen,
-    focus:
-      "Precision Quran Memorization, Tajweed Mastery & Consistent Revision",
+    focus: "Memorization, Tajweed & revision",
     overview:
-      "A specialized track for young learners committed to memorizing the Holy Quran with accuracy, proper articulation (Makharij), and long-term retention—designed to complement their regular school schedules without overwhelm.",
+      "A structured memorization track balancing new learning and revision alongside school.",
     highlights: [
       {
         heading: "Hifdh + Tajweed",
@@ -218,13 +201,13 @@ export default function Litarbiyah() {
   }, [selectedProgram]);
 
   return (
-    <section className="py-24">
+    <section className="py-18">
       <br />
       <br />
       <div className="mx-auto max-w-7xl px-6">
         {/* Introduction */}
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-block rounded-full bg-[#FFF4DD] px-5 py-2 text-sm font-semibold tracking-wide text-[#C58B13]">
+          <span className="bg-[#FFF4DD] rounded-full py-2 px-5 text-sm font-semibold text-[#C58B13]">
             BAIT AN NOOR LITARBIYAH
           </span>
 
@@ -312,22 +295,26 @@ export default function Litarbiyah() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
-            <button
-              type="button"
-              onClick={() => setSelectedProgram(null)}
-              aria-label="Close modal"
-              className="absolute right-5 top-5 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition hover:bg-[#FFF4DD] hover:text-[#C58B13]"
-            >
-              <X size={20} />
-            </button>
+            <div className="sticky top-0 z-10 -mx-6 -mt-6 mb-3 flex justify-end px-4 pt-3 md:-mx-8 md:-mt-8">
+              <button
+                type="button"
+                onClick={() => setSelectedProgram(null)}
+                aria-label="Close modal"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition hover:bg-[#FFF4DD] hover:text-[#C58B13]"
+              >
+                <X size={20} />
+              </button>
+            </div>
 
             {/* Header */}
-            <div className="flex items-center gap-4 pr-10">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#FFF4DD]">
-                <selectedProgram.icon size={28} className="text-[#D4A037]" />
-              </div>
+            <div className="flex items-center gap-4">
+              <img
+                src={selectedProgram.image}
+                alt=""
+                className="h-16 w-24 shrink-0 rounded-xl object-cover"
+              />
               <div>
-                <span className="inline-block rounded-full bg-[#FFF4DD] px-3 py-0.5 text-xs font-semibold text-[#C58B13]">
+                <span className="inline-block rounded-full bg-[#FFF4DD] px-3 py-0.5 text-xs font-semibold text-[#C58B13] ml-[-5px]">
                   {selectedProgram.age}
                   {selectedProgram.grade ? ` | ${selectedProgram.grade}` : ""}
                 </span>
@@ -343,10 +330,6 @@ export default function Litarbiyah() {
             {/* Focus Banner */}
             <div className="mt-6 rounded-2xl border border-[#D4A037]/30 bg-[#FFF9EC] p-4">
               <div className="flex items-start gap-2.5">
-                <Sparkles
-                  size={18}
-                  className="mt-0.5 shrink-0 text-[#D4A037]"
-                />
                 <p className="text-sm font-semibold text-gray-900">
                   Focus:{" "}
                   <span className="font-normal text-gray-700">
@@ -407,11 +390,12 @@ export default function Litarbiyah() {
                 Close
               </button>
               <a
-                href={`https://wa.me/917356276386?text=Hello%20Bait%20an%20Noor,%20I%20would%20like%20to%20enquire%20about%20the%20program:%20${selectedProgram.title}`}
+                href={`https://wa.me/917356276386?text=${encodeURIComponent(`Hello Bait an Noor, I would like to enquire about the program: ${selectedProgram.title}`)}`}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D4A037] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#BF8B28]"
               >
-                Enquire Now
+                Enquire on WhatsApp
               </a>
             </div>
           </div>
