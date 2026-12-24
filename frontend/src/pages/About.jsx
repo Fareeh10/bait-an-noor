@@ -99,19 +99,15 @@ export default function About() {
       {/* Founder */}
       <section className="py-16 md:py-20">
         <div className="mx-auto max-w-5xl px-6">
-          <div className="max-w-3xl">
+          <div className="max-w-5xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4A037]">
               Meet the Founder
             </p>
             <h2 className="mt-3 text-3xl font-bold text-gray-900 md:text-4xl">
-              Faseeha Koduvali
+              Faseeha Khaleel
             </h2>
             <p className="mt-5 leading-8 text-gray-600">
-              [Placeholder biography] Faseeha Koduvali founded Bait An Noor
-              Academy with a vision to make meaningful Islamic learning
-              accessible to learners and families. Add her background,
-              qualifications, teaching experience, and what inspired her to
-              establish the academy here.
+              Faseeha Khaleel founded Bait An Noor Academy with a vision to make meaningful Islamic learning accessible to learners and families. She brings 5 years of dedicated teaching experience, guiding students of all ages with clarity, patience, and genuine care. Her inspiration to establish the academy grew from a desire to create a welcoming, structured learning environment where authentic knowledge is nurtured alongside character development—empowering individuals and families to build a lasting, practical connection with their faith.
             </p>
           </div>
         </div>
@@ -157,7 +153,7 @@ export default function About() {
           </p>
           <a
             href="https://wa.me/917356276386?text=Hello%20Bait%20an%20Noor,%20I%20would%20like%20to%20know%20more%20about%20the%20academy"
-            className="rounded-lg bg-white px-6 py-3 font-bold text-gray-900 transition-colors hover:text-[#5f349a]"
+            className="rounded-lg bg-white px-6 py-3 font-bold text-gray-900 transition-colors hover:text-[#5f349a] bg-[#dad9d9]"
           >
             Contact Us
           </a>

@@ -11,12 +11,12 @@ function Footer(){
     <h2 className="text-4xl font-heading font-bold mb-6">
       Join Our Growing Community of Learners!
     </h2>
-    <p className="text-xl mb-8 max-w-2xl mx-auto opacity-95">
+    <p className="text-lg mb-8 max-w-2xl mx-auto opacity-95">
       From young children to adult women, our structured programmes nurture
       authentic Islamic knowledge and spiritual growth at every stage of life.
     </p>
     <a href="https://wa.me/917356276386?text=Hello%20Bait%20an%20Noor,%20I%20would%20like%20to%20enquire%20about%20the%20programs" className="inline-block">
-      <button className="px-6 py-3 bg-white text-black rounded-lg hover:text-[#5f349a] sansation-bold transition-colors duration-300">
+      <button className="px-6 py-3 bg-white text-black shadow-2xl rounded-lg hover:text-[#5f349a] sansation-bold transition-colors duration-300">
         Contact Us
       </button>
     </a>
