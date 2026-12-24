@@ -158,7 +158,7 @@ const ClassNotes = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-5 py-8 text-slate-800">
+    <div className="min-h-screen bg-slate-50 px-5 py-8 pt-32 text-slate-800">
       <div className="mx-auto max-w-5xl">
         {/* Top Bar */}
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
