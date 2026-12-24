@@ -12,15 +12,15 @@ import {
 import { db } from "../firebase";
 
 const BATCHES = [
-  { id: "buds_mal", name: "Buds (Mal))" },
-  { id: "blooms_mal", name: "Blooms (Mal)" },
+  { id: "buds_mal", name: "Buds" },
+  { id: "blooms_mal", name: "Blooms" },
   { id: "blossoms_mal", name: "Blossoms (Mal)" },
   { id: "blossoms_eng", name: "Blossoms (Eng)" }, 
   { id: "brilliants1_mal", name: "Brilliants 1 (Mal)" },
   { id: "brilliants2_mal", name: "Brilliants 2 (Mal)" },
   { id: "brilliants1_eng", name: "Brilliants 1 (Eng)" },
   { id: "brilliants2_eng", name: "Brilliants 2 (Eng)" },
-  { id: "beacons_eng", name: "Beacons (Eng)" },
+  { id: "beacons_eng", name: "Beacons" },
 ];
 
 // { id: "blossoms_mal", name: "Blossoms - Malayalam" },
