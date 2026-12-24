@@ -1,4 +1,5 @@
 import hero from "../assets/hero.png"
+import { Link } from "react-router-dom";
 function Hero(){
     return( //bg-[#FCFAF7] 
         <section className="min-h-[clamp(650px,90dvh,850px)] p-8 pt-[108px] md:pt-[80px] flex items-center justify-center lg:min-h-dvh [@media(max-aspect-ratio:0.5)]:min-h-[80dvh]">
@@ -15,11 +16,11 @@ function Hero(){
                             Interactive Online Islamic Classes in English & Malayalam
                         </p>
                     </div>
-                    <a href="/about" className="w-full md:w-auto">
+                    <Link to="/about" className="w-full md:w-auto">
                         <button className="px-6 py-3 button text-white rounded-lg hover:bg-[#BF8B28] sansation-bold transition-colors duration-300 w-[200px]">
                             Learn More
                         </button>
-                    </a>
+                    </Link>
                 </div>
 
                 <div className="flex justify-center items-center w-full lg:w-[40%]">
