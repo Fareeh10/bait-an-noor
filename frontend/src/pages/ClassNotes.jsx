@@ -48,6 +48,10 @@ const ClassNotes = () => {
   // Preview modal state
   const [selectedNote, setSelectedNote] = useState(null);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   // Fetch notes for this class in real time
   useEffect(() => {
     setLoading(true);
