@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import kidsImage from "../assets/kids.png";
-import ladiesImage from "../assets/ladies.png";
+import kidsImage from "../assets/kids.svg";
+import ladiesImage from "../assets/ladies.svg";
 
 const programs = [
   {
