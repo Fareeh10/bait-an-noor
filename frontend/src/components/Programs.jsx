@@ -1,10 +1,6 @@
-import {
-  School,
-  Venus,
-  ArrowRight,
-} from "lucide-react";
-
 import { Link } from "react-router-dom";
+import kidsImage from "../assets/kids.png";
+import ladiesImage from "../assets/ladies.png";
 
 const programs = [
   {
@@ -12,7 +8,7 @@ const programs = [
     age: "Kids",
     description:
       "Introducing young minds to the Qur'an, Arabic and Islamic character through engaging learning experiences.",
-    icon: School,
+    image: kidsImage,
 
     colors: {
       iconBg: "bg-[#FFF4DD]",
@@ -30,7 +26,7 @@ const programs = [
     age: "Ladies",
     description:
       "Nurturing faith, deepening Islamic knowledge and building a meaningful connection through guided learning.",
-    icon: Venus,
+    image: ladiesImage,
 
     colors: {
       iconBg: "bg-[#F1EAFE]",
@@ -64,51 +60,47 @@ export default function Programs() {
         <div className="mx-auto mt-10 grid max-w-[3xl] gap-8 md:grid-cols-2">
 
           {programs.map((program) => {
-            const Icon = program.icon;
-
             return (
               <div
                 key={program.title}
-                className={`group relative overflow-hidden rounded-3xl border ${program.colors.border} bg-white p-8 transition duration-300`}
+                className={`group relative overflow-hidden rounded-2xl border ${program.colors.border} bg-white transition duration-300`}
               >
 
-                {/* Icon */}
-                <div
-                  className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full ${program.colors.iconBg}`}
-                >
-                  <Icon
-                    size={30}
-                    className={program.colors.icon}
-                  />
-                </div>
+                <img
+                  src={program.image}
+                  alt={`${program.age} learning at ${program.title}`}
+                  className="aspect-[5/3] w-full object-cover"
+                />
 
-                {/* Title */}
-                <h3 className="mt-5 text-center text-xl font-bold text-gray-900">
-                  {program.title}
-                </h3>
+                <div className="p-8">
+                  {/* Title */}
+                  <h3 className="text-center text-xl font-bold text-gray-900">
+                    {program.title}
+                  </h3>
 
-                {/* Category */}
-                <div className="mt-3 flex justify-center">
-                  <span
-                    className={`rounded-full px-4 py-1 text-sm font-semibold ${program.colors.badge}`}
+                  {/* Category */}
+                  <div className="mt-3 flex justify-center">
+                    <span
+                      className={`rounded-full px-4 py-1 text-sm font-semibold ${program.colors.badge}`}
+                    >
+                      {program.age}
+                    </span>
+                  </div>
+
+                  {/* Description */}
+                  <p className="mb-6 mt-5 text-center leading-7 text-gray-600">
+                    {program.description}
+                  </p>
+
+                  {/* Button */}
+                  <Link
+                    to={program.link}
+                    className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 font-semibold text-white ${program.disabled ? 'cursor-not-allowed' : 'hover:bg-[#BF8B28]'} transition ${program.colors.button}`}
+                    disabled={program.disabled}
                   >
-                    {program.age}
-                  </span>
+                    {program.action}
+                  </Link>
                 </div>
-
-                {/* Description */}
-                <p className="mb-6 mt-5 text-center leading-7 text-gray-600">
-                  {program.description}
-                </p>
-
-                {/* Button */}
-                <Link
-                  to={program.link}
-                  className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 font-semibold text-white ${program.disabled ? 'cursor-not-allowed' : 'hover:bg-[#BF8B28]'} transition ${program.colors.button}`}
-                  disabled={program.disabled}
-                >
-                  {program.action}
-                </Link>
 
               </div>
             );
