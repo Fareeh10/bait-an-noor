@@ -11,25 +11,21 @@ import {
   doc,
   serverTimestamp,
 } from 'firebase/firestore';
-import {
-  ref,
-  uploadBytes,
-  getDownloadURL,
-  deleteObject,
-} from 'firebase/storage';
-import { db, storage } from '../firebase'; // Adjust path to your firebase.js file
+import { db } from '../firebase'; // No storage import needed
 
 const CLASS_THEMES = {
   buds: { label: 'Buds', color: 'bg-emerald-600 hover:bg-emerald-700', badge: 'bg-emerald-50 text-emerald-700' },
   blooms: { label: 'Blooms', color: 'bg-amber-600 hover:bg-amber-700', badge: 'bg-amber-50 text-amber-700' },
   blossoms: { label: 'Blossoms', color: 'bg-pink-600 hover:bg-pink-700', badge: 'bg-pink-50 text-pink-700' },
-  brilliants: { label: 'Brilliants', color: 'bg-blue-600 hover:bg-blue-700', badge: 'bg-blue-50 text-blue-700' },
+  brilliants1: { label: 'Brilliants 1', color: 'bg-blue-600 hover:bg-blue-700', badge: 'bg-blue-50 text-blue-700' },
+  brilliants2: { label: 'Brilliants 2', color: 'bg-blue-600 hover:bg-blue-700', badge: 'bg-blue-50 text-blue-700' },
   beacons: { label: 'Beacons', color: 'bg-violet-600 hover:bg-violet-700', badge: 'bg-violet-50 text-violet-700' },
 };
 
+const MAX_HTML_SIZE = 900 * 1024; // ~900 KB safety cap (Firestore doc limit is 1 MiB)
+
 const ClassNotes = () => {
   const { classId } = useParams();
-  console.log('ClassNotes component rendered with classId:', classId);
   const navigate = useNavigate();
 
   const normalizedClass = classId?.toLowerCase();
@@ -57,23 +53,29 @@ const ClassNotes = () => {
     setLoading(true);
     const q = query(
       collection(db, 'notes'),
-      where('classCategory', '==', normalizedClass),
-      orderBy('createdAt', 'desc')
+      where('classCategory', '==', normalizedClass)
     );
 
     const unsubscribe = onSnapshot(
       q,
       (snapshot) => {
-        const fetchedNotes = snapshot.docs.map((docItem) => ({
-          id: docItem.id,
-          ...docItem.data(),
-        }));
+        const fetchedNotes = snapshot.docs
+          .map((docItem) => ({
+            id: docItem.id,
+            ...docItem.data(),
+          }))
+          .sort((a, b) => {
+            const timeA = a.createdAt?.toMillis?.() || 0;
+            const timeB = b.createdAt?.toMillis?.() || 0;
+            return timeB - timeA; // Newest first
+          });
+
         setNotes(fetchedNotes);
         setLoading(false);
       },
       (err) => {
         console.error('Error fetching notes:', err);
-        setError('Could not load notes. If prompted in console, create the Firestore composite index.');
+        setError('Could not load notes.');
         setLoading(false);
       }
     );
@@ -83,11 +85,20 @@ const ClassNotes = () => {
 
   const handleFileChange = (e) => {
     const selected = e.target.files[0];
-    if (selected && !selected.name.toLowerCase().endsWith('.html')) {
+    if (!selected) return;
+
+    if (!selected.name.toLowerCase().endsWith('.html')) {
       setError('Please select a valid .html file.');
       setFile(null);
       return;
     }
+
+    if (selected.size > MAX_HTML_SIZE) {
+      setError('File is too large for Firestore (max ~900 KB).');
+      setFile(null);
+      return;
+    }
+
     setError('');
     setFile(selected);
   };
@@ -103,21 +114,15 @@ const ClassNotes = () => {
     setError('');
 
     try {
-      // 1. Upload HTML file to Firebase Storage
-      const storagePath = `notes/${normalizedClass}/${Date.now()}_${file.name}`;
-      const storageRef = ref(storage, storagePath);
-      await uploadBytes(storageRef, file, { contentType: 'text/html' });
+      // 1. Read the HTML file as a plain text string
+      const htmlContent = await file.text();
 
-      // 2. Get public download URL
-      const fileUrl = await getDownloadURL(storageRef);
-
-      // 3. Save metadata to Firestore
+      // 2. Save directly to Firestore (no Firebase Storage needed)
       await addDoc(collection(db, 'notes'), {
         title: title.trim(),
         classCategory: normalizedClass,
         fileName: file.name,
-        fileUrl,
-        storagePath,
+        htmlContent,
         createdAt: serverTimestamp(),
       });
 
@@ -127,7 +132,7 @@ const ClassNotes = () => {
       setIsUploadOpen(false);
     } catch (err) {
       console.error('Upload error:', err);
-      setError('Failed to upload note. Please check your Firebase Storage rules and try again.');
+      setError('Failed to save note. Please try again later.');
     } finally {
       setUploading(false);
     }
@@ -137,16 +142,18 @@ const ClassNotes = () => {
     if (!window.confirm(`Delete "${note.title}"? This cannot be undone.`)) return;
 
     try {
-      // Delete file from Storage
-      if (note.storagePath) {
-        await deleteObject(ref(storage, note.storagePath));
-      }
-      // Delete record from Firestore
       await deleteDoc(doc(db, 'notes', note.id));
     } catch (err) {
       console.error('Delete error:', err);
       alert('Failed to delete the note.');
     }
+  };
+
+  const handleOpenInNewTab = (note) => {
+    if (!note.htmlContent) return;
+    const blob = new Blob([note.htmlContent], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const formatDate = (timestamp) => {
@@ -191,7 +198,7 @@ const ClassNotes = () => {
           </button>
         </div>
 
-        {/* Notes List (Rectangular Cards) */}
+        {/* Notes List */}
         {loading ? (
           <div className="py-16 text-center text-slate-500">Loading notes...</div>
         ) : notes.length === 0 ? (
@@ -231,17 +238,15 @@ const ClassNotes = () => {
                   >
                     View
                   </button>
-                  <a
-                    href={note.fileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    onClick={() => handleOpenInNewTab(note)}
                     className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
                   >
                     Open Tab
-                  </a>
+                  </button>
                   <button
                     onClick={() => handleDeleteNote(note)}
-                    className="rounded-lg px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
+                    className="rounded-lg px-3 py-2 text-sm bg-red-400 font-bold text-white transition hover:bg-red-700"
                   >
                     Delete
                   </button>
@@ -308,7 +313,7 @@ const ClassNotes = () => {
                   disabled={uploading}
                   className={`rounded-lg px-5 py-2 text-sm font-semibold text-white transition disabled:opacity-50 ${theme.color}`}
                 >
-                  {uploading ? 'Uploading...' : 'Upload Note'}
+                  {uploading ? 'Saving...' : 'Upload Note'}
                 </button>
               </div>
             </form>
@@ -336,8 +341,8 @@ const ClassNotes = () => {
             </div>
             <iframe
               title={selectedNote.title}
-              src={selectedNote.fileUrl}
-              sandbox="allow-same-origin"
+              srcDoc={selectedNote.htmlContent}
+              sandbox=""
               className="h-full w-full border-0 bg-white"
             />
           </div>

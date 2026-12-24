@@ -23,15 +23,6 @@ const BATCHES = [
   { id: "beacons_eng", name: "Beacons" },
 ];
 
-// { id: "blossoms_mal", name: "Blossoms - Malayalam" },
-//   { id: "blossoms_eng", name: "Blossoms - English" },
-//   { id: "brilliants1_mal", name: "Brilliants 1 - Malayalam" },
-//   { id: "brilliants2_mal", name: "Brilliants 2 - Malayalam" },
-//   { id: "brilliants1_eng", name: "Brilliants 1 - English" },
-//   { id: "brilliants2_eng", name: "Brilliants 2 - English" },
-//   { id: "beacons_eng", name: "Beacons - English" },
-
-// Fallback demo data so your prototype works even before adding students to Firestore
 const DEMO_STUDENTS = {
   buds_mal: [
     { id: "demo_b1", name: "Amina Rahman" },
@@ -240,7 +231,7 @@ export default function AttendanceTab() {
       {/* Demo Data Notice */}
       {usingDemoData && !loading && (
         <div className="mb-4 rounded-lg bg-amber-50 px-3.5 py-2 text-xs text-amber-800">
-          Showing demo students. Students not added to database yet. Attendance will not be saved for demo students.
+          Showing Demo students. Students not added to database yet.
         </div>
       )}
 
