@@ -28,12 +28,13 @@ const CLASS_THEMES = {
 };
 
 const ClassNotes = () => {
-  const { className } = useParams();
+  const { classId } = useParams();
+  console.log('ClassNotes component rendered with classId:', classId);
   const navigate = useNavigate();
 
-  const normalizedClass = className?.toLowerCase() || 'buds';
+  const normalizedClass = classId?.toLowerCase();
   const theme = CLASS_THEMES[normalizedClass] || {
-    label: className,
+    label: classId,
     color: 'bg-slate-800 hover:bg-slate-900',
     badge: 'bg-slate-100 text-slate-700',
   };

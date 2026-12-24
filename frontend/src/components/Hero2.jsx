@@ -3,7 +3,7 @@
 // function Hero(){
 //     return( //bg-[#FCFAF7] 
 //         <section className="min-h-[clamp(650px,90dvh,850px)] p-8 pt-[108px] md:pt-[130px] flex items-center justify-center lg:min-h-dvh [@media(max-aspect-ratio:0.5)]:min-h-[80dvh]">
-
+                        //pt-[120px]
 //             <div className="flex flex-col max-w-[1350px] gap-6 lg:flex-row justify-center">
 
 //                 <div className="flex flex-col items-start gap-4 md:gap-6 w-full md:items-center lg:items-start lg:w-1/2">  
