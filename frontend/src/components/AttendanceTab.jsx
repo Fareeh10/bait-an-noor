@@ -10,6 +10,7 @@ import {
   where,
 } from "firebase/firestore";
 import { db } from "../firebase";
+import { X } from "lucide-react";
 
 const BATCHES = [
   { id: "buds_mal", name: "Buds" },
@@ -22,49 +23,6 @@ const BATCHES = [
   { id: "brilliants2_eng", name: "Brilliants 2 (Eng)" },
   { id: "beacons_eng", name: "Beacons" },
 ];
-
-const DEMO_STUDENTS = {
-  buds_mal: [
-    { id: "demo_b1", name: "Amina Rahman" },
-    { id: "demo_b2", name: "Yusuf Ali" },
-    { id: "demo_b3", name: "Fatima Zahra" },
-    { id: "demo_b4", name: "Omar Farooq" },
-  ],
-  blooms_mal: [
-    { id: "demo_bl1", name: "Zainab Malik" },
-    { id: "demo_bl2", name: "Ibrahim Khan" },
-    { id: "demo_bl3", name: "Maryam Noor" },
-  ],
-  blossoms_mal: [
-    { id: "demo_bs1", name: "Hafsa Siddiqui" },
-    { id: "demo_bs2", name: "Bilal Ahmed" },
-  ],
-  blossoms_eng: [
-    { id: "demo_bs3", name: "Aisha Patel" },
-    { id: "demo_bs4", name: "Rehan Kumar" },
-  ],
-  brilliants1_mal: [
-    { id: "demo_br1", name: "Safiya Hassan" },
-    { id: "demo_br2", name: "Tariq Mahmood" },
-  ],
-  brilliants2_mal: [
-    { id: "demo_br3", name: "Zainab Malik" },
-    { id: "demo_br4", name: "Ibrahim Khan" },
-  ],
-    brilliants1_eng: [
-    { id: "demo_br5", name: "Aisha Patel" },
-    { id: "demo_br6", name: "Rehan Kumar" },
-  ],
-  brilliants2_eng: [
-    { id: "demo_br7", name: "Safiya Hassan" },
-    { id: "demo_br8", name: "Tariq Mahmood" },
-  ],
-  beacons_eng: [
-    { id: "demo_bc1", name: "Khadija Ansari" },
-    { id: "demo_bc2", name: "Hamza Sheikh" },
-  ],
-};
-
 
 function getTodayDateString() {
   const now = new Date();
@@ -79,10 +37,10 @@ export default function AttendanceTab() {
   const [selectedDate, setSelectedDate] = useState(getTodayDateString());
   const [students, setStudents] = useState([]);
   const [records, setRecords] = useState({});
-  const [usingDemoData, setUsingDemoData] = useState(false);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const [showSavedToast, setShowSavedToast] = useState(false);
 
   useEffect(() => {
     let isCurrent = true;
@@ -108,11 +66,6 @@ export default function AttendanceTab() {
             id: name,
             name,
           }));
-          if (isCurrent) setUsingDemoData(false);
-        } else {
-
-            loadedStudents = DEMO_STUDENTS[selectedBatch] || [];
-          if (isCurrent) setUsingDemoData(true);
         }
 
         // 2. Check if attendance was already saved for this batch + date
@@ -176,7 +129,10 @@ export default function AttendanceTab() {
         records,
         updatedAt: serverTimestamp(),
       });
-      setMessage(`Attendance saved for ${selectedBatch.toUpperCase()} (${selectedDate})!`);
+      setShowSavedToast(true);
+      setTimeout(() => {
+        setShowSavedToast(false);
+      }, 3000);
     } catch (err) {
       console.error("Error saving attendance:", err);
       setMessage("Failed to save attendance. Check Firestore rules.");
@@ -227,13 +183,6 @@ export default function AttendanceTab() {
           />
         </div>
       </div>
-
-      {/* Demo Data Notice */}
-      {usingDemoData && !loading && (
-        <div className="mb-4 rounded-lg bg-amber-50 px-3.5 py-2 text-xs text-amber-800">
-          Showing Demo students. Students not added to database yet.
-        </div>
-      )}
 
       {/* Summary & Quick Actions */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
@@ -314,18 +263,36 @@ export default function AttendanceTab() {
         </div>
       )}
 
-      {/* Save Button & Feedback */}
-      <div className="mt-6 flex flex-col items-stretch justify-between gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center">
-        <p className="text-sm font-medium text-emerald-700">{message}</p>
+      
         <button
           type="button"
           onClick={handleSave}
           disabled={saving || loading || students.length === 0}
-          className="rounded-xl px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition button hover:bg-[#BF8B28] disabled:opacity-50"
+          className="rounded-xl px-6 w-full mt-4 py-2.5 text-sm font-semibold text-white shadow-sm transition button hover:bg-[#BF8B28] disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save Attendance"}
         </button>
-      </div>
+
+        {showSavedToast && (
+          <div className="fixed right-5 top-5 z-50 flex items-center gap-3 rounded-xl border border-emerald-200 bg-white px-4 py-3 shadow-lg">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+              ✓
+            </span>
+            <div>
+              <p className="text-sm font-semibold text-slate-800">Attendance saved</p>
+              <p className="text-xs text-slate-500">Changes have been saved successfully.</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowSavedToast(false)}
+              className="ml-2 text-lg leading-none text-slate-400 hover:text-slate-700"
+              aria-label="Close notification"
+            >
+              <X size={20} />
+            </button>
+          </div>
+        )}
+    
     </div>
   );
 }

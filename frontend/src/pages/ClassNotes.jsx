@@ -12,6 +12,7 @@ import {
   serverTimestamp,
 } from 'firebase/firestore';
 import { db } from '../firebase'; // No storage import needed
+import { ArrowLeft, Plus } from 'lucide-react';
 
 const CLASS_THEMES = {
   buds: { label: 'Buds', color: 'bg-emerald-600 hover:bg-emerald-700', badge: 'bg-emerald-50 text-emerald-700' },
@@ -176,10 +177,13 @@ const ClassNotes = () => {
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <button
+              type="button"
               onClick={() => navigate('/teacher')}
-              className="mb-2 inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-slate-800"
+              className="mb-5 inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2"
+              aria-label="Back to Dashboard"
             >
-              &larr; Back to Classes
+              <ArrowLeft className="h-4 w-4" />
+              <span>Back to Dashboard</span>
             </button>
             <div className="flex items-center gap-3">
               <h1 className="text-3xl font-bold capitalize text-slate-900">
@@ -198,7 +202,8 @@ const ClassNotes = () => {
             }}
             className={`inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-sm transition ${theme.color}`}
           >
-            + Upload HTML Note
+            <Plus className="h-4 w-4 mr-1.5" />
+            <span>Upload HTML Note</span>
           </button>
         </div>
 
@@ -222,9 +227,9 @@ const ClassNotes = () => {
                 className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md sm:flex-row sm:items-center"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xs font-bold uppercase text-slate-600">
+                  {/* <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xs font-bold uppercase text-slate-600">
                     HTML
-                  </div>
+                  </div> */}
                   <div>
                     <h3 className="text-lg font-semibold text-slate-900">
                       {note.title}
