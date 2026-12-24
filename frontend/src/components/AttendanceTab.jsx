@@ -77,7 +77,7 @@ function getTodayDateString() {
 }
 
 export default function AttendanceTab() {
-  const [selectedBatch, setSelectedBatch] = useState("buds");
+  const [selectedBatch, setSelectedBatch] = useState("buds_mal");
   const [selectedDate, setSelectedDate] = useState(getTodayDateString());
   const [students, setStudents] = useState([]);
   const [records, setRecords] = useState({});
