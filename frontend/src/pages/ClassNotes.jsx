@@ -232,21 +232,21 @@ const ClassNotes = () => {
                 </div>
 
                 <div className="flex items-center gap-2 sm:shrink-0">
-                  <button
+                  {/* <button
                     onClick={() => setSelectedNote(note)}
                     className="rounded-lg bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-200"
                   >
                     View
-                  </button>
+                  </button> */}
                   <button
                     onClick={() => handleOpenInNewTab(note)}
                     className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
                   >
-                    Open Tab
+                    View
                   </button>
                   <button
                     onClick={() => handleDeleteNote(note)}
-                    className="rounded-lg px-3 py-2 text-sm bg-red-400 font-bold text-white transition hover:bg-red-700"
+                    className="rounded-lg px-3 py-2 text-sm bg-red-600 shadow-sm  text-white transition hover:bg-red-700"
                   >
                     Delete
                   </button>
