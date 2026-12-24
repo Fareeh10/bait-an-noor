@@ -1,66 +1,63 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { onAuthStateChanged, signOut } from "firebase/auth";
-import {
-  BookOpen,
-  FileText,
-  LogOut,
-  Upload,
-} from "lucide-react";
-import {
-  getDownloadURL,
-  getMetadata,
-  listAll,
-  ref,
-  uploadBytesResumable,
-} from "firebase/storage";
-import { auth, storage } from "../firebase";
+import { onAuthStateChanged } from "firebase/auth";
+import { collection, onSnapshot } from "firebase/firestore";
+import { auth, db } from "../firebase";
 
 const CLASS_CATEGORIES = [
   {
-    id: 'buds',
-    level: 'Level 1',
-    name: 'Buds',
-    description: 'Manage and upload introductory lesson notes for Buds students.',
-    border: 'border-t-emerald-500',
-    badge: 'bg-emerald-50 text-emerald-600',
-    action: 'text-emerald-600',
+    id: "buds",
+    name: "Buds",
+    description: "Manage and upload introductory lesson notes for Buds students.",
+    attendanceDesc: "Mark and review daily attendance for Buds students.",
+    border: "border-t-emerald-500",
+    badge: "bg-emerald-50 text-emerald-700",
+    action: "text-emerald-600",
   },
   {
-    id: 'blooms',
-    level: 'Level 2',
-    name: 'Blooms',
-    description: 'Manage and upload foundational lesson notes for Blooms students.',
-    border: 'border-t-amber-500',
-    badge: 'bg-amber-50 text-amber-600',
-    action: 'text-amber-600',
+    id: "blooms",
+    name: "Blooms",
+    description: "Manage and upload foundational lesson notes for Blooms students.",
+    attendanceDesc: "Mark and review daily attendance for Blooms students.",
+    border: "border-t-amber-500",
+    badge: "bg-amber-50 text-amber-700",
+    action: "text-amber-600",
   },
   {
-    id: 'blossoms',
-    level: 'Level 3',
-    name: 'Blossoms',
-    description: 'Manage and upload intermediate lesson notes for Blossoms students.',
-    border: 'border-t-pink-500',
-    badge: 'bg-pink-50 text-pink-600',
-    action: 'text-pink-600',
+    id: "blossoms",
+    name: "Blossoms",
+    description: "Manage and upload intermediate lesson notes for Blossoms students.",
+    attendanceDesc: "Mark and review daily attendance for Blossoms students.",
+    border: "border-t-pink-500",
+    badge: "bg-pink-50 text-pink-700",
+    action: "text-pink-600",
   },
   {
-    id: 'brilliants',
-    level: 'Level 4',
-    name: 'Brilliants',
-    description: 'Manage and upload advanced lesson notes for Brilliants students.',
-    border: 'border-t-blue-500',
-    badge: 'bg-blue-50 text-blue-600',
-    action: 'text-blue-600',
+    id: "brilliants1",
+    name: "Brilliants 1",
+    description: "Manage and upload advanced lesson notes for Brilliants students.",
+    attendanceDesc: "Mark and review daily attendance for Brilliants students.",
+    border: "border-t-blue-500",
+    badge: "bg-blue-50 text-blue-700",
+    action: "text-blue-600",
   },
   {
-    id: 'beacons',
-    level: 'Level 5',
-    name: 'Beacons',
-    description: 'Manage and upload senior-level lesson notes for Beacons students.',
-    border: 'border-t-violet-500',
-    badge: 'bg-violet-50 text-violet-600',
-    action: 'text-violet-600',
+    id: "brilliants2",
+    name: "Brilliants 2",
+    description: "Manage and upload advanced lesson notes for Brilliants students.",
+    attendanceDesc: "Mark and review daily attendance for Brilliants students.",
+    border: "border-t-blue-500",
+    badge: "bg-blue-50 text-blue-700",
+    action: "text-blue-600",
+  },
+  {
+    id: "beacons",
+    name: "Beacons",
+    description: "Manage and upload senior-level lesson notes for Beacons students.",
+    attendanceDesc: "Mark and review daily attendance for Beacons students.",
+    border: "border-t-violet-500",
+    badge: "bg-violet-50 text-violet-700",
+    action: "text-violet-600",
   },
 ];
 
@@ -68,168 +65,165 @@ export default function Teacher() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [authReady, setAuthReady] = useState(false);
-  const [signingOut, setSigningOut] = useState(false);
-  const [notes, setNotes] = useState({});
-  const [progress, setProgress] = useState({});
-  const [messages, setMessages] = useState({});
 
-  const handleCardClick = (classId) => {
-    navigate(`/teacher/notes/${classId}`);
-  };
+  // Active segmented tab: "notes" or "attendance"
+  const [activeTab, setActiveTab] = useState("notes");
 
-  useEffect(() => onAuthStateChanged(auth, (currentUser) => {
-    setUser(currentUser);
-    setAuthReady(true);
-    if (!currentUser) {
-      navigate("/login", { replace: true });
-      return;
-    }
-    if (!currentUser.email?.toLowerCase().endsWith("teacher@gmail.com")) {
-      navigate("/student", { replace: true });
-    }
-  }), [navigate]);
+  // Live note stats from Firestore
+  const [noteCounts, setNoteCounts] = useState({});
+  const [totalNotes, setTotalNotes] = useState(0);
+  const [latestNoteTitle, setLatestNoteTitle] = useState("None yet");
 
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setAuthReady(true);
+      if (!currentUser) {
+        navigate("/login", { replace: true });
+        return;
+      }
+      if (!currentUser.email?.toLowerCase().endsWith("teacher@gmail.com")) {
+        navigate("/student", { replace: true });
+      }
+    });
+    return () => unsubscribe();
+  }, [navigate]);
+
+  // Listen to Firestore notes collection for live counts & latest upload
   useEffect(() => {
     if (!user) return;
 
-    let isCurrent = true;
-    async function loadNotes() {
-      const nextNotes = {};
-      await Promise.all(CLASSES.map(async (classItem) => {
-        try {
-          const folder = ref(storage, `notes/${classItem.id}`);
-          const result = await listAll(folder);
-          nextNotes[classItem.id] = await Promise.all(result.items.map(async (fileRef) => {
-            const [metadata, url] = await Promise.all([
-              getMetadata(fileRef),
-              getDownloadURL(fileRef),
-            ]);
-            return {
-              name: metadata.customMetadata?.originalName ?? fileRef.name,
-              url,
-              createdAt: metadata.timeCreated,
-            };
-          }));
-        } catch {
-          nextNotes[classItem.id] = [];
-        }
-      }));
-      if (isCurrent) setNotes(nextNotes);
-    }
+    const unsubscribe = onSnapshot(collection(db, "notes"), (snapshot) => {
+      const counts = {};
+      let latestTimestamp = 0;
+      let latestTitle = "None yet";
 
-    loadNotes();
-    return () => {
-      isCurrent = false;
-    };
+      snapshot.forEach((doc) => {
+        const data = doc.data();
+        const cat = data.classCategory?.toLowerCase();
+        if (cat) {
+          counts[cat] = (counts[cat] || 0) + 1;
+        }
+        const createdMillis = data.createdAt?.toMillis?.() || 0;
+        if (createdMillis > latestTimestamp) {
+          latestTimestamp = createdMillis;
+          latestTitle = data.title || "Untitled Note";
+        }
+      });
+
+      setNoteCounts(counts);
+      setTotalNotes(snapshot.size);
+      setLatestNoteTitle(latestTitle);
+    });
+
+    return () => unsubscribe();
   }, [user]);
 
-  const username = user?.email?.replace(/teacher@gmail\.com$/i, "") || "Teacher";
-
-  function handleUpload(classItem, file) {
-    if (!file) return;
-    if (file.size > 20 * 1024 * 1024) {
-      setMessages((current) => ({ ...current, [classItem.id]: "Files must be 20 MB or smaller." }));
-      return;
+  const handleCardClick = (classId) => {
+    if (activeTab === "notes") {
+      navigate(`/notes/${classId}`);
+    } else {
+      navigate(`/attendance/${classId}`);
     }
+  };
 
-    const allowedTypes = ["application/pdf", "image/jpeg", "image/png", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/vnd.ms-powerpoint", "application/vnd.openxmlformats-officedocument.presentationml.presentation"];
-    if (!allowedTypes.includes(file.type)) {
-      setMessages((current) => ({ ...current, [classItem.id]: "Upload a PDF, Word document, PowerPoint, or JPG/PNG image." }));
-      return;
-    }
-
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const fileRef = ref(storage, `notes/${classItem.id}/${user.uid}/${Date.now()}_${safeName}`);
-    const task = uploadBytesResumable(fileRef, file, {
-      customMetadata: { originalName: file.name },
-    });
-
-    setMessages((current) => ({ ...current, [classItem.id]: "" }));
-    setProgress((current) => ({ ...current, [classItem.id]: 0 }));
-    task.on("state_changed", (snapshot) => {
-      const percentage = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
-      setProgress((current) => ({ ...current, [classItem.id]: percentage }));
-    }, () => {
-      setProgress((current) => ({ ...current, [classItem.id]: null }));
-      setMessages((current) => ({ ...current, [classItem.id]: "Upload failed. Check Storage setup and try again." }));
-    }, async () => {
-      const [metadata, url] = await Promise.all([
-        getMetadata(task.snapshot.ref),
-        getDownloadURL(task.snapshot.ref),
-      ]);
-      const uploadedNote = {
-        name: metadata.customMetadata?.originalName ?? file.name,
-        url,
-        createdAt: metadata.timeCreated,
-      };
-      setNotes((current) => ({
-        ...current,
-        [classItem.id]: [uploadedNote, ...(current[classItem.id] ?? [])],
-      }));
-      setProgress((current) => ({ ...current, [classItem.id]: null }));
-      setMessages((current) => ({ ...current, [classItem.id]: "Note uploaded." }));
-    });
-  }
-
-  async function handleLogout() {
-    setSigningOut(true);
-    try {
-      await signOut(auth);
-      navigate("/login", { replace: true });
-    } catch (error) {
-      console.error("Sign out failed:", error);
-      setSigningOut(false);
-    }
-  }
-
-  if (!authReady || !user || !user.email?.toLowerCase().endsWith("teacher@gmail.com")) {
-    return <main className="min-h-screen pt-32 text-center text-gray-600">Checking teacher access...</main>;
+  if (
+    !authReady ||
+    !user ||
+    !user.email?.toLowerCase().endsWith("teacher@gmail.com")
+  ) {
+    return (
+      <main className="min-h-screen pt-32 text-center text-gray-600">
+        Checking teacher access...
+      </main>
+    );
   }
 
   return (
     <div className="min-h-screen bg-slate-50 px-5 py-10 pt-[130px] text-slate-800">
       <div className="mx-auto max-w-6xl">
-        <header className="mb-10 text-center">
+        {/* Header */}
+        <header className="mb-6 text-center">
           <h1 className="mb-2 text-3xl font-bold text-slate-900">
-            Upload Notes
+            Teacher Dashboard
           </h1>
           <p className="text-base text-slate-500">
-            Select a class category to view or upload HTML lesson notes.
+            {activeTab === "notes"
+              ? "Select a class category to manage lessons and upload HTML notes."
+              : "Select a class category to mark or review student attendance."}
           </p>
         </header>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CLASS_CATEGORIES.map((cls) => (
-            <div
-              key={cls.id}
-              onClick={() => handleCardClick(cls.id)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') handleCardClick(cls.id);
-              }}
-              role="button"
-              tabIndex={0}
-              className={`flex cursor-pointer flex-col justify-between rounded-2xl border-t-4 bg-white p-7 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg ${cls.border}`}
+        {/* Segmented Tab Switcher */}
+        <div className="mb-8 flex justify-center">
+          <div className="inline-flex rounded-xl bg-slate-200/80 p-1 shadow-inner">
+            <button
+              type="button"
+              onClick={() => setActiveTab("notes")}
+              className={`rounded-lg px-6 py-2.5 text-sm font-semibold transition-all duration-200 ${
+                activeTab === "notes"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
             >
-              <div>
-                <span
-                  className={`mb-4 inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${cls.badge}`}
-                >
-                  {cls.level}
-                </span>
-                <h2 className="mb-2 text-2xl font-bold text-slate-900">
-                  {cls.name}
-                </h2>
-                <p className="mb-5 text-sm leading-relaxed text-slate-500">
-                  {cls.description}
-                </p>
-              </div>
-              <span
-                className={`flex items-center gap-1.5 text-sm font-semibold ${cls.action}`}
+              Notes
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("attendance")}
+              className={`rounded-lg px-6 py-2.5 text-sm font-semibold transition-all duration-200 ${
+                activeTab === "attendance"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Attendance
+            </button>
+          </div>
+        </div>
+
+        {/* 5 Class Cards (Flex wrap centers the bottom row cleanly) */}
+        <div className="flex flex-wrap justify-center gap-6">
+          {CLASS_CATEGORIES.map((cls) => {
+            const count = noteCounts[cls.id] || 0;
+            return (
+              <div
+                key={cls.id}
+                onClick={() => handleCardClick(cls.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ")
+                    handleCardClick(cls.id);
+                }}
+                role="button"
+                tabIndex={0}
+                className={`flex w-full cursor-pointer flex-col justify-between rounded-2xl border-t-4 bg-white p-7 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] ${cls.border}`}
               >
-                Open Notes <span aria-hidden="true">&rarr;</span>
-              </span>
-            </div>
-          ))}
+                <div>
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <h2 className="text-2xl font-bold text-slate-900">
+                      {cls.name}
+                    </h2>
+                    {activeTab === "notes" && (
+                      <span
+                        className={`rounded-full px-3 py-1 text-xs font-semibold ${cls.badge}`}
+                      >
+                        {count} {count === 1 ? "Note" : "Notes"}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mb-5 text-sm leading-relaxed text-slate-500">
+                    {activeTab === "notes" ? cls.description : cls.attendanceDesc}
+                  </p>
+                </div>
+                <span
+                  className={`flex items-center gap-1.5 text-sm font-semibold ${cls.action}`}
+                >
+                  {activeTab === "notes" ? "Open Notes" : "Take Attendance"}{" "}
+                  <span aria-hidden="true">&rarr;</span>
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
