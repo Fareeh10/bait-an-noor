@@ -246,7 +246,7 @@ const ClassNotes = () => {
                   </button>
                   <button
                     onClick={() => handleDeleteNote(note)}
-                    className="rounded-lg px-3 py-2 text-sm bg-red-600 shadow-sm  text-white transition hover:bg-red-700"
+                    className="rounded-lg px-3 py-2 text-sm bg-red-500 shadow-sm  text-white transition hover:bg-red-700"
                   >
                     Delete
                   </button>
