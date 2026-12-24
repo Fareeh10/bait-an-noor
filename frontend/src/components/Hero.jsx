@@ -5,9 +5,9 @@ function Hero(){
     return( //bg-[#FCFAF7] 
         <section className="min-h-[clamp(650px,90dvh,850px)] p-8 pt-[108px] md:pt-[80px] flex items-center justify-center lg:min-h-dvh [@media(max-aspect-ratio:0.5)]:min-h-[80dvh]">
 
-            <div className="flex flex-col max-w-[1350px] gap-5 lg:flex-row justify-center">
+            <div className="flex flex-col max-w-[1350px] gap-8 lg:flex-row justify-center gap-0">
 
-                <div className="flex flex-col gap-4 pt-9 md:gap-6 w-full md:items-center pl-6 lg:items-start lg:w-1/2">  
+                <div className="flex flex-col gap-4 pt-9 md:gap-6 w-full md:items-center lg:pl-6 items-start lg:w-1/2">  
                     
                     <div className="flex flex-col gap-3 md:gap-6 md:items-center lg:items-start">
                         <h1 className="sansation-bold primary-color text-[clamp(3rem,7vw,72px)] leading-none md:text-center lg:text-left">
