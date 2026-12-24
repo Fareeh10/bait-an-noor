@@ -3,6 +3,7 @@ import logo from "../assets/logo.png";
 import { NavLink , useNavigate} from "react-router-dom";
 import { auth } from "../firebase";
 import { onAuthStateChanged, signOut } from "firebase/auth";
+import { Link } from "react-router-dom";
 
 function Header(){
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -37,7 +38,9 @@ function Header(){
     return (
         <header className="flex items-center gap-2 justify-between py-5 px-5 z-30 fixed w-full bg-white shadow md:px-12 md:py-6 ">
             <div className="flex items-center gap-4">
-                <img className="w-12.5 h-12.5" src={logo} alt="Logo" />
+                <Link to="/" aria-label="Return to home">
+                    <img className="w-12.5 h-12.5" src={logo} alt="Logo" />
+                </Link>
                 <div>
                     <h1 className="sansation-bold primary-color text-xl leading-5.5">BAIT AN NOOR</h1>
                     <p className="text-sm secondary-color">ACADEMY</p>
