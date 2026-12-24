@@ -4,7 +4,7 @@ import ladiesImage from "../assets/ladies.png";
 
 const programs = [
   {
-    title: "Bait an Noor Litarabiya",
+    title: "Bait an Noor Litarabiyah",
     age: "Kids",
     description:
       "Introducing young minds to the Qur'an, Arabic and Islamic character through engaging learning experiences.",
