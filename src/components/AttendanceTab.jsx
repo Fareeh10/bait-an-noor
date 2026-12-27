@@ -74,8 +74,15 @@ export default function AttendanceTab() {
             id: name,
             name,
           }));
+        } else {
+          if (isCurrent) {
+            setStudents([]);
+            setRecords({});
+            setLoading(false);
+          }
+          return; // Stops here so it skips fetching attendance
         }
-
+        
         // 2. Check if attendance was already saved for this batch + date
         const attendanceRef = doc(db, "attendance", `${selectedBatch}_${selectedDate}`);
         const attendanceSnap = await getDoc(attendanceRef);

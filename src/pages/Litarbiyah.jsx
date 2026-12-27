@@ -1,9 +1,9 @@
-import budsImage from "../assets/buds.svg";
-import bloomsImage from "../assets/blooms.svg";
-import blossomsImage from "../assets/blossoms.svg";
-import brilliantsImage from "../assets/brilliant.svg";
-import beaconsImage from "../assets/beacon.svg";
-import hifdhImage from "../assets/hifdh.svg";
+import budsImage from "../assets/buds.png";
+import bloomsImage from "../assets/blooms.png";
+import blossomsImage from "../assets/blossoms.png";
+import brilliantsImage from "../assets/brilliant.png";
+import beaconsImage from "../assets/beacon.png";
+import hifdhImage from "../assets/hifdh.png";
 
 import { useEffect, useState } from "react";
 
