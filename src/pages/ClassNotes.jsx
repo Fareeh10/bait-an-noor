@@ -5,10 +5,10 @@ import {
   addDoc,
   query,
   where,
-  orderBy,
   onSnapshot,
   deleteDoc,
   doc,
+  getDoc,
   serverTimestamp,
 } from 'firebase/firestore';
 import { db } from '../firebase'; // No storage import needed
@@ -26,15 +26,24 @@ const CLASS_THEMES = {
 const MAX_HTML_SIZE = 900 * 1024; // ~900 KB safety cap (Firestore doc limit is 1 MiB)
 
 const ClassNotes = () => {
-  const { classId } = useParams();
+  const { classId } = useParams(); //lets a component read dynamic values directly from the current URL path
   const navigate = useNavigate();
 
-  const normalizedClass = classId?.toLowerCase();
-  const theme = CLASS_THEMES[normalizedClass] || {
-    label: classId,
-    color: 'bg-slate-800 hover:bg-slate-900',
-    badge: 'bg-slate-100 text-slate-700',
-  };
+  const theme = CLASS_THEMES[classId];
+
+  if (!theme) {
+    return (
+      <div className="min-h-screen bg-slate-50 px-5 pt-32 text-center">
+        <h1 className="mb-2 text-2xl font-bold text-slate-900">Class not found</h1>
+        <button
+          onClick={() => navigate('/teacher')}
+          className="mt-4 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
+        >
+          Back to Dashboard
+        </button>
+      </div>
+    );
+  }
 
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -45,6 +54,10 @@ const ClassNotes = () => {
   const [file, setFile] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
+
+  const [noteToDelete, setNoteToDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
 
   // Preview modal state
   const [selectedNote, setSelectedNote] = useState(null);
@@ -58,35 +71,42 @@ const ClassNotes = () => {
     setLoading(true);
     const q = query(
       collection(db, 'notes'),
-      where('classCategory', '==', normalizedClass)
+      where('classCategory', '==', classId)
     );
 
-    const unsubscribe = onSnapshot(
-      q,
-      (snapshot) => {
-        const fetchedNotes = snapshot.docs
-          .map((docItem) => ({
+    const unsubscribe = onSnapshot( //unsubscribe is a function returned by Firestore's onSnapshot() that stops listening to the database.
+      // onSnapshot() is Firestore's real-time listener function. Instead of fetching data once (like getDocs() or getDoc()), it opens a live connection to a document, collection, or query and automatically re-runs your callback every time the matching data changes on the server.
+      q, // 1. What to watch (query, collection, or doc ref)
+      (snapshot) => { // 2. Success callback (runs on initial load + every change)
+        const fetchedNotes = snapshot.docs // snapshot.docs is an array of the matching documents, and you call docItem.data() on each one to get its fields.
+          .map((docItem) => ({ //{...} instead of return { id: docItem.id,...docItem.data()};
             id: docItem.id,
             ...docItem.data(),
           }))
-          .sort((a, b) => {
+          .sort((a, b) => { //A callback is simply a function passed into another function as an argument, so that the outer function can "call it back" (run it) at the right time.
             const timeA = a.createdAt?.toMillis?.() || 0;
             const timeB = b.createdAt?.toMillis?.() || 0;
             return timeB - timeA; // Newest first
           });
 
+        // In Firestore, each item in snapshot.docs is a QueryDocumentSnapshot—not a plain JavaScript object. Its ID is stored separately from its fields:
+        // docItem.id gets the document's ID (needed later as React's key={note.id} and for deleting the note).
+        // ...docItem.data() calls .data() to get the document's fields (title, classCategory, fileName, createdAt, etc.) and uses the spread operator (...) to copy all of them into the new object.
+        // The ({ ... }) parentheses tell JavaScript's arrow function to immediately return an object literal (without the parentheses, { would be treated as the start of a function body).
+
         setNotes(fetchedNotes);
         setLoading(false);
-      },
-      (err) => {
+      }, 
+      (err) => { // 3. Error callback (optional)
         console.error('Error fetching notes:', err);
         setError('Could not load notes.');
         setLoading(false);
       }
     );
 
+
     return () => unsubscribe();
-  }, [normalizedClass]);
+  }, [classId]);
 
   const handleFileChange = (e) => {
     const selected = e.target.files[0];
@@ -119,15 +139,13 @@ const ClassNotes = () => {
     setError('');
 
     try {
-      // 1. Read the HTML file as a plain text string
+      //Reads the HTML file as a plain text string
       const htmlContent = await file.text();
 
-      // 2. Save directly to Firestore (no Firebase Storage needed)
-      await addDoc(collection(db, 'notes'), {
+      const noteRef = await addDoc(collection(db, 'notes'), { //addDoc returns document reference - a lightweight pointer to the document with a few useful properties:
         title: title.trim(),
-        classCategory: normalizedClass,
+        classCategory: classId,
         fileName: file.name,
-        htmlContent,
         createdAt: serverTimestamp(),
       });
 
@@ -135,6 +153,10 @@ const ClassNotes = () => {
       setTitle('');
       setFile(null);
       setIsUploadOpen(false);
+
+      await setDoc(doc(db, 'noteContents', noteRef.id), {
+        htmlContent,
+      });
     } catch (err) {
       console.error('Upload error:', err);
       setError('Failed to save note. Please try again later.');
@@ -143,23 +165,61 @@ const ClassNotes = () => {
     }
   };
 
-  const handleDeleteNote = async (note) => {
-    if (!window.confirm(`Delete "${note.title}"? This cannot be undone.`)) return;
+  const confirmDeleteNote = async () => {
+      if (!noteToDelete) return;
 
-    try {
-      await deleteDoc(doc(db, 'notes', note.id));
-    } catch (err) {
-      console.error('Delete error:', err);
-      alert('Failed to delete the note.');
+      setDeleting(true);
+      setDeleteError('');
+
+      try {
+        await Promise.all([
+          deleteDoc(doc(db, 'notes', noteToDelete.id)),
+          deleteDoc(doc(db, 'noteContents', noteToDelete.id)),
+        ]);
+        setNoteToDelete(null);
+      } catch (err) {
+        console.error('Delete error:', err);
+        setDeleteError('Failed to delete the note. Please try again.');
+      } finally {
+        setDeleting(false);
+      }
+    };
+
+  const handleOpenInNewTab = async (id) => {
+  // Open the tab immediately during the click event so Safari/Firefox don't block it
+  const newTab = window.open('', '_blank');
+
+  if (!newTab) {
+    alert('Popup blocked! Please allow popups for this site.');
+    return;
+  }
+
+  newTab.document.write('<p style="font-family: sans-serif;">Loading note...</p>');
+
+  try {
+    const snap = await getDoc(doc(db, 'noteContents', id));
+
+    if (!snap.exists() || !snap.data()?.htmlContent) {
+      newTab.close();
+      alert('Note content not found.');
+      return;
     }
-  };
 
-  const handleOpenInNewTab = (note) => {
-    if (!note.htmlContent) return;
-    const blob = new Blob([note.htmlContent], { type: 'text/html' });
+    const blob = new Blob([snap.data().htmlContent], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
+
+    // Load the Blob URL into the already-open tab
+    newTab.location.href = url;
+
+    // Free up memory after the tab finishes loading
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  } catch (err) {
+    newTab.close();
+    console.error('Error fetching note:', err);
+    alert('Could not load note. Please check your connection.');
+  }
+};
+
 
   const formatDate = (timestamp) => {
     if (!timestamp) return 'Just now';
@@ -235,7 +295,7 @@ const ClassNotes = () => {
                       {note.title}
                     </h3>
                     <p className="text-xs text-slate-500">
-                      {note.fileName} &bull; Uploaded {formatDate(note.createdAt)}
+                      Uploaded {formatDate(note.createdAt)}
                     </p>
                   </div>
                 </div>
@@ -248,16 +308,19 @@ const ClassNotes = () => {
                     View
                   </button> */}
                   <button
-                    onClick={() => handleOpenInNewTab(note)}
+                    onClick={() => handleOpenInNewTab(note.id)}
                     className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700 transition hover:border-blue-300 hover:bg-blue-100"
                   >
                     View
                   </button>
                   <button
-                    onClick={() => handleDeleteNote(note)}
-                    className="rounded-lg bg-rose-600 px-3 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-rose-700"
-                  >
-                    Delete
+                      onClick={() => {
+                        setDeleteError('');
+                        setNoteToDelete(note);
+                      }}
+                      className="rounded-lg bg-rose-600 px-3 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-rose-700"
+                      >
+                      Delete
                   </button>
                 </div>
               </div>
@@ -354,6 +417,49 @@ const ClassNotes = () => {
               sandbox=""
               className="h-full w-full border-0 bg-white"
             />
+          </div>
+        </div>
+      )}
+
+      {/* confirm delete modal */}
+
+      {noteToDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+            <h2 className="mb-2 text-lg font-bold text-slate-900">Delete Note?</h2>
+            <p className="mb-5 text-sm text-slate-600">
+              Are you sure you want to delete{' '}
+              <span className="font-semibold text-slate-900">"{noteToDelete.title}"</span>?
+              This action cannot be undone.
+            </p>
+
+            {deleteError && (
+              <div className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-600">
+                {deleteError}
+              </div>
+            )}
+
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setNoteToDelete(null)}
+                disabled={deleting}
+                className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmDeleteNote}
+                disabled={deleting}
+                className="inline-flex items-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-rose-700 disabled:opacity-50"
+              >
+                {deleting && (
+                  <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                )}
+                {deleting ? 'Deleting...' : 'Delete'}
+              </button>
+            </div>
           </div>
         </div>
       )}

@@ -17,7 +17,12 @@ export default function Login() {
 	const [isSubmitting, setIsSubmitting] = useState(false);
 
 	async function handleSubmit(event) {
-		event.preventDefault(); // Prevent the default form submission behavior
+		event.preventDefault(); 
+		//What happens without event.preventDefault()
+			// The browser collects all input values inside the form.
+			// It sends them as an HTTP request (a GET request appending ?username=faseehakv to your URL bar, or a POST request if specified).
+			// It refreshes the entire webpage, which wipes out your React state, cancels any running JavaScript (like your Firebase upload or login request), and closes your modal.
+		
 		setNotice("");
 		setIsSubmitting(true);
 
