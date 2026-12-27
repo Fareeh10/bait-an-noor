@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /teacher
+Disallow: /student
+Disallow: /notes/
+
+Sitemap: https://baitannooracademy.com/sitemap.xml
