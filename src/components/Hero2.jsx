@@ -1,4 +1,4 @@
-// import hero from "../assets/hero.png"
+// import hero from "../assets/hero.webp"
 // import { Link } from "react-router-dom";
 // function Hero(){
 //     return( //bg-[#FCFAF7] 
