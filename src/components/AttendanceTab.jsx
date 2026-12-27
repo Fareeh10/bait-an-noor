@@ -1,13 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef} from "react";
 import {
-  collection,
-  doc,
+    doc,
   getDoc,
-  getDocs,
-  query,
   serverTimestamp,
   setDoc,
-  where,
 } from "firebase/firestore";
 import { db } from "../firebase";
 import { X } from "lucide-react";
@@ -42,6 +38,14 @@ export default function AttendanceTab() {
   const [message, setMessage] = useState("");
   const [showSavedToast, setShowSavedToast] = useState(false);
 
+  const toastTimerRef = useRef(null);
+
+    useEffect(() => {
+      return () => {
+        if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      };
+    }, []);
+
   useEffect(() => {
     let isCurrent = true;
 
@@ -54,14 +58,18 @@ export default function AttendanceTab() {
 
         // In Firestore, documents are stored under the "students" collection.
         // Each batch document has a `batch` field and a `students` array.
-        const studentsQuery = query(
-          collection(db, "students"),
-          where("batch", "==", selectedBatch)
-        );
-        const studentSnap = await getDocs(studentsQuery);
+        // const studentsQuery = query(
+        //   collection(db, "students"),
+        //   where("batch", "==", selectedBatch)
+        // );
 
-        if (!studentSnap.empty) {
-          const namesArray = studentSnap.docs[0].data().students || [];
+        const studentDocRef = doc(db, "students", selectedBatch);
+        const studentSnap = await getDoc(studentDocRef);
+
+        console.log(studentSnap)
+
+        if (studentSnap.exists()) {
+          const namesArray = studentSnap.data().students || [];
           loadedStudents = namesArray.map((name) => ({
             id: name,
             name,
@@ -130,7 +138,8 @@ export default function AttendanceTab() {
         updatedAt: serverTimestamp(),
       });
       setShowSavedToast(true);
-      setTimeout(() => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = setTimeout(() => {
         setShowSavedToast(false);
       }, 3000);
     } catch (err) {
