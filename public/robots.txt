@@ -4,5 +4,6 @@ Allow: /
 Disallow: /teacher
 Disallow: /student
 Disallow: /notes/
+Disallow: /litahdib
 
 Sitemap: https://baitannooracademy.com/sitemap.xml
